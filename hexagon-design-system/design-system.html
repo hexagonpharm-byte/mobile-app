@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hexagon Pharm Design System</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page chrome for this reference only — not part of the system */
+  .ds-nav{position:sticky;top:0;z-index:20;background:var(--surface-white);border-bottom:1px solid var(--border-subtle)}
+  .ds-nav .hx-container{display:flex;align-items:center;gap:24px;height:64px}
+  .ds-nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+  .ds-nav ul a{display:block;padding:6px 12px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--text-primary);white-space:nowrap}
+  .ds-nav ul a:hover{background:var(--accent-soft);text-decoration:none;color:var(--text-primary)}
+  .ds-section{padding:var(--space-20) 0;border-bottom:1px solid var(--border-subtle)}
+  .ds-section>.hx-container{display:grid;gap:var(--space-10)}
+  .ds-sub{display:grid;gap:var(--space-4)}
+  .ds-sub>h3{font-size:var(--fs-h4)}
+  .ds-sub>p.ds-note{font-size:var(--fs-small);color:var(--text-secondary);max-width:720px}
+  .ds-grid{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .ds-grid--wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-6)}
+  .ds-swatch{border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden;background:var(--surface-white)}
+  .ds-swatch__chip{height:84px}
+  .ds-swatch__meta{padding:10px 12px;display:grid;gap:2px}
+  .ds-swatch__meta b{font-size:13px;color:var(--text-primary)}
+  .ds-swatch__meta code{font-family:var(--font-mono);font-size:11px;color:var(--text-secondary)}
+  .ds-ratio{display:flex;height:56px;border-radius:var(--radius-card);overflow:hidden;border:1px solid var(--border-subtle)}
+  .ds-ratio span{display:grid;place-items:center;font-size:12px;font-weight:600}
+  .ds-type-row{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:baseline;padding:16px 0;border-top:1px solid var(--border-subtle)}
+  .ds-type-row code{font-family:var(--font-mono);font-size:12px;color:var(--text-secondary)}
+  .ds-space-row{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+  .ds-space-row code{font-family:var(--font-mono);font-size:12px;color:var(--text-secondary)}
+  .ds-space-bar{height:14px;background:var(--brand-amber);border-radius:2px}
+  .ds-tile{display:grid;place-items:center;height:120px;background:var(--surface-white);border:1px solid var(--border-subtle);font-size:13px;font-weight:600;text-align:center}
+  .ds-tile code{display:block;font-family:var(--font-mono);font-size:11px;font-weight:400;color:var(--text-secondary)}
+  .ds-panel{background:var(--surface-white);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:var(--space-6)}
+  .ds-label{font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);text-transform:none;letter-spacing:0}
+  .ds-dos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-4)}
+  .ds-do{border-radius:var(--radius-card);border:1px solid var(--border-subtle);background:var(--surface-white);overflow:hidden}
+  .ds-do__img{height:120px;display:grid;place-items:center;background:var(--surface-warm)}
+  .ds-do__img img{height:72px}
+  .ds-do p{padding:10px 12px;font-size:13px}
+  .ds-do--no p{color:var(--danger)}
+  .ds-do--no p::before{content:"Don't — ";font-weight:700}
+  .ds-phones{display:flex;gap:var(--space-8);flex-wrap:wrap;justify-content:center}
+  .ds-phone{width:375px;height:760px;border-radius:44px;border:10px solid var(--brand-charcoal);background:var(--surface-page);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;box-shadow:var(--shadow-3)}
+  .ds-phone__scroll{overflow-y:auto;padding:16px;display:grid;gap:20px;align-content:start;grid-auto-rows:max-content}
+  .ds-phone .hx-hero{padding:24px 20px;gap:16px;grid-template-columns:1fr}
+  .ds-phone .hx-hero h1{font-size:28px}
+  .ds-phone .hx-hero__media{min-height:180px}
+  .ds-phone .hx-hero__media img{max-height:200px}
+  .ds-phone .hx-family-card{min-height:150px;padding:18px}
+  .ds-phone .hx-family-card h3{font-size:20px}
+  .ds-phone .hx-family-card img{height:110px}
+  .ds-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--space-6);align-items:start}
+  .ds-motion{display:flex;gap:16px;flex-wrap:wrap}
+  .ds-motion__box{width:140px;height:96px;display:grid;place-items:center;text-align:center;background:var(--surface-white);border:1px solid var(--border-subtle);border-radius:var(--radius-card);
+    font-size:12px;font-weight:600;cursor:pointer;box-shadow:var(--shadow-1)}
+  .ds-motion__box:hover{transform:translateY(-2px);box-shadow:var(--shadow-3)}
+  .ds-motion__box code{display:block;font-family:var(--font-mono);font-weight:400;color:var(--text-secondary)}
+</style>
+</head>
+<body>
+
+<nav class="ds-nav" aria-label="Sections">
+  <div class="hx-container">
+    <a href="#top" class="hx-header__brand" aria-label="Hexagon Pharm">
+      <img src="assets/logo/hexagonpharm-symbol.png" alt="" height="36">
+      <img src="assets/logo/hexagonpharm-wordmark.png" alt="Hexagon Pharm" height="14">
+    </a>
+    <ul>
+      <li><a href="#colors">Colors</a></li>
+      <li><a href="#type">Type</a></li>
+      <li><a href="#layout">Spacing &amp; shape</a></li>
+      <li><a href="#brand">Brand</a></li>
+      <li><a href="#components">Components</a></li>
+      <li><a href="#app">App screens</a></li>
+      <li><a href="#voice">Voice</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= COVER ================= -->
+<header id="top" class="ds-section hx-dark" style="background:var(--surface-inverse);border:none">
+  <div class="hx-container" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center">
+    <div class="hx-stack" style="gap:20px">
+      <span class="hx-eyebrow"><span class="hx-hex"></span>Design system · v2.0</span>
+      <h1 style="font-size:var(--fs-display);font-weight:800;line-height:var(--lh-tight);letter-spacing:var(--ls-display)">Hexagon Pharm</h1>
+      <p style="font-size:var(--fs-body-lg);max-width:560px">Nanotechnology applied to bee-derived ingredients. Tokens, components and rules for building the Hexagon Pharm app — dedicated for innovations for life.</p>
+      <div class="hx-row">
+        <a class="hx-btn hx-btn--accent hx-btn--lg" href="#components">Browse components</a>
+        <a class="hx-btn hx-btn--inverse hx-btn--lg" href="#colors">Foundations</a>
+      </div>
+    </div>
+    <div style="display:grid;place-items:center">
+      <div class="hx-hexframe" style="width:320px;height:278px;background:var(--neutral-25)">
+        <img src="assets/logo/hexagonpharm-logo.png" alt="Hexagon Pharm logo" style="width:62%">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= COLORS ================= -->
+<section id="colors" class="ds-section">
+  <div class="hx-container">
+    <div class="hx-section-header">
+      <span class="hx-eyebrow"><span class="hx-hex"></span>Foundations</span>
+      <h2>Color</h2>
+      <p>Charcoal and warm white dominate. Bee Amber is an accent for CTAs, markers and highlights — never a full-page fill. Neutrals are warm.</p>
+    </div>
+
+    <div class="ds-sub">
+      <h3>Usage ratio</h3>
+      <div class="ds-ratio">
+        <span style="flex:60;background:var(--neutral-25);color:var(--text-primary)">Warm white 60%</span>
+        <span style="flex:30;background:var(--brand-charcoal);color:var(--neutral-25)">Charcoal 30%</span>
+        <span style="flex:10;background:var(--brand-amber);color:var(--brand-charcoal)">Amber 10%</span>
+      </div>
+    </div>
+
+    <div class="ds-sub"><h3>Brand</h3><div class="ds-grid" data-swatches="--brand-charcoal:Charcoal,--brand-amber:Bee Amber,--neutral-25:Warm white,--neutral-0:White"></div></div>
+    <div class="ds-sub"><h3>Amber scale</h3><div class="ds-grid" data-swatches="--amber-50,--amber-100,--amber-200,--amber-300,--amber-400,--amber-500,--amber-600,--amber-700,--amber-800"></div></div>
+    <div class="ds-sub"><h3>Warm neutrals</h3><div class="ds-grid" data-swatches="--neutral-0,--neutral-25,--neutral-50,--neutral-100,--neutral-200,--neutral-400,--neutral-500,--neutral-600,--neutral-700,--neutral-800,--neutral-900"></div></div>
+    <div class="ds-sub"><h3>Semantic</h3><div class="ds-grid" data-swatches="--success,--success-soft,--warning,--warning-soft,--danger,--danger-soft,--info,--info-soft"></div></div>
+    <div class="ds-sub">
+      <h3>Product families</h3>
+      <p class="ds-note">Proposed, not official. Gutis and Jaguar are sampled from the supplied packs. Use each only inside its own family.</p>
+      <div class="ds-grid" data-swatches="--family-nanobee:NanoBee,--family-nanobee-soft:NanoBee soft,--family-bacillus:Nano Bacillus,--family-bacillus-soft:Bacillus soft,--family-nanochest:NanoChest,--family-nanochest-soft:NanoChest soft,--family-gutis:Nano Gutis,--family-gutis-soft:Gutis soft,--gutis-pink:Gutis pink,--gutis-orange:Gutis orange,--family-jaguar:Jaguar gold,--jaguar-black:Jaguar black"></div>
+    </div>
+    <div class="ds-sub"><h3>NanoVita flavors</h3><div class="ds-grid" data-swatches="--vita-pinacolada:Pina colada,--vita-berry:Berry,--vita-watermelon:Watermelon,--vita-mango:Mango,--vita-water:Water"></div></div>
+    <div class="ds-sub">
+      <h3>Semantic aliases</h3>
+      <p class="ds-note">Build with these in the app, not with the raw scale.</p>
+      <div class="ds-grid" data-swatches="--text-heading,--text-body,--text-secondary,--text-accent,--surface-page,--surface-card,--surface-sunken,--surface-highlight,--surface-inverse,--border-subtle,--border-strong,--accent,--action-primary"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TYPE ================= -->
+<section id="type" class="ds-section" style="background:var(--surface-white)">
+  <div class="hx-container">
+    <div class="hx-section-header">
+      <span class="hx-eyebrow"><span class="hx-hex"></span>Foundations</span>
+      <h2>Typography</h2>
+      <p>Manrope 700–800 for headlines with tight tracking, Inter for body at 1.6 line-height, IBM Plex Sans Arabic for Arabic. Google Fonts substitutes — no official brand fonts were supplied. The wordmark is artwork; never typeset it.</p>
+    </div>
+    <div>
+      <div class="ds-type-row"><code>display · 64 / 800</code><span style="font-family:var(--font-heading);font-size:var(--fs-display);font-weight:800;line-height:1.1;letter-spacing:var(--ls-display);color:var(--text-heading)">Better absorption</span></div>
+      <div class="ds-type-row"><code>h1 · 48 / 800</code><span style="font-family:var(--font-heading);font-size:var(--fs-h1);font-weight:800;line-height:1.15;color:var(--text-heading)">From research to relief</span></div>
+      <div class="ds-type-row"><code>h2 · 36 / 800</code><span style="font-family:var(--font-heading);font-size:var(--fs-h2);font-weight:800;color:var(--text-heading)">Our product families</span></div>
+      <div class="ds-type-row"><code>h3 · 26 / 700</code><span style="font-family:var(--font-heading);font-size:var(--fs-h3);font-weight:700;color:var(--text-heading)">How it helps you</span></div>
+      <div class="ds-type-row"><code>h4 · 20 / 700</code><span style="font-family:var(--font-heading);font-size:var(--fs-h4);font-weight:700;color:var(--text-heading)">Composition</span></div>
+      <div class="ds-type-row"><code>body-lg · 18 / 400</code><span style="font-size:var(--fs-body-lg)">Nanobee tablets combine <b>bee venom and royal jelly</b> with an advanced coating.</span></div>
+      <div class="ds-type-row"><code>body · 16 / 400</code><span>Nano-sized formulations dissolve better, so your body gets more of the benefit.</span></div>
+      <div class="ds-type-row"><code>small · 14 / 400</code><span style="font-size:var(--fs-small);color:var(--text-secondary)">Consult your doctor before use if you are allergic to bee stings.</span></div>
+      <div class="ds-type-row"><code>overline · 12 / 700 / .12em</code><span class="hx-eyebrow"><span class="hx-hex"></span>Scientific innovation</span></div>
+      <div class="ds-type-row"><code>arabic · Plex Sans Arabic</code><span dir="rtl" lang="ar" style="font-family:var(--font-arabic);font-size:26px;font-weight:600;color:var(--text-heading)">يدعم صحة الجهاز المناعي</span></div>
+      <div class="ds-type-row"><code>mono · JetBrains Mono</code><span style="font-family:var(--font-mono);font-size:14px">Zinc oxide 15% · 20 tablets · EGP 99.00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPACING & SHAPE ================= -->
+<section id="layout" class="ds-section">
+  <div class="hx-container">
+    <div class="hx-section-header">
+      <span class="hx-eyebrow"><span class="hx-hex"></span>Foundations</span>
+      <h2>Spacing, radius, shadow, motion</h2>
+      <p>4px base. 1200px container, 12 columns on desktop and 4 on mobile, 24px gutters, 80–96px section rhythm.</p>
+    </div>
+    <div class="ds-two">
+      <div class="ds-sub">
+        <h3>Spacing scale</h3>
+        <div id="spacing" class="hx-stack" style="gap:10px"></div>
+      </div>
+      <div class="hx-stack" style="gap:var(--space-8)">
+        <div class="ds-sub">
+          <h3>Radius</h3>
+          <div class="ds-grid" style="grid-template-columns:repeat(3,1fr)">
+            <div class="ds-tile" style="border-radius:var(--radius-control)">Control<code>10px</code></div>
+            <div class="ds-tile" style="border-radius:var(--radius-card)">Card<code>14px</code></div>
+            <div class="ds-tile" style="border-radius:var(--radius-lg)">Panel<code>20px</code></div>
+            <div class="ds-tile" style="border-radius:var(--radius-xs)">XS<code>4px</code></div>
+            <div class="ds-tile" style="border-radius:var(--radius-sm)">SM<code>6px</code></div>
+            <div class="ds-tile" style="border-radius:var(--radius-pill);height:56px">Pill<code>999px</code></div>
+          </div>
+        </div>
+        <div class="ds-sub">
+          <h3>Shadow</h3>
+          <p class="ds-note">Warm, charcoal-based, low opacity. No inner shadows.</p>
+          <div class="ds-grid" style="grid-template-columns:repeat(3,1fr)">
+            <div class="ds-tile" style="border-radius:var(--radius-card);border:none;box-shadow:var(--shadow-1)">shadow-1<code>cards at rest</code></div>
+            <div class="ds-tile" style="border-radius:var(--radius-card);border:none;box-shadow:var(--shadow-2)">shadow-2<code>family hover</code></div>
+            <div class="ds-tile" style="border-radius:var(--radius-card);border:none;box-shadow:var(--shadow-3)">shadow-3<code>card hover</code></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ds-sub">
+      <h3>Motion</h3>
+      <p class="ds-note">120–360ms with ease-out <code>cubic-bezier(.2,.7,.2,1)</code>. Fades, small lifts, accordion height. No bounces, no parallax. Hover a box.</p>
+      <div class="ds-motion">
+        <div class="ds-motion__box" style="transition:all var(--dur-fast) var(--ease-out)">Fast<code>120ms</code></div>
+        <div class="ds-motion__box" style="transition:all var(--dur-base) var(--ease-out)">Base<code>200ms</code></div>
+        <div class="ds-motion__box" style="transition:all var(--dur-slow) var(--ease-out)">Slow<code>360ms</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BRAND ================= -->
+<section id="brand" class="ds-section" style="background:var(--surface-white)">
+  <div class="hx-container">
+    <div class="hx-section-header">
+      <span class="hx-eyebrow"><span class="hx-hex"></span>Brand</span>
+      <h2>Logo and hexagon motif</h2>
+      <p>The logo is raster only (no vector, reversed or monochrome versions yet). Use it on white or warm white only. The bee belongs to the logo — never use it as a decorative icon.</p>
+    </div>
+    <div class="ds-grid ds-grid--wide">
+      <figure class="ds-panel" style="margin:0;display:grid;gap:12px;place-items:center"><img src="assets/logo/hexagonpharm-logo.png" alt="Full logo" style="height:160px"><figcaption class="ds-label">hexagonpharm-logo.png · full stacked</figcaption></figure>
+      <figure class="ds-panel" style="margin:0;display:grid;gap:12px;place-items:center"><img src="assets/logo/hexagonpharm-symbol.png" alt="Symbol" style="height:160px"><figcaption class="ds-label">hexagonpharm-symbol.png · app icon / header</figcaption></figure>
+      <figure class="ds-panel" style="margin:0;display:grid;gap:12px;place-items:center;align-content:center"><img src="assets/logo/hexagonpharm-wordmark.png" alt="Wordmark" style="width:90%"><figcaption class="ds-label">hexagonpharm-wordmark.png</figcaption></figure>
+    </div>
+    <div class="ds-sub">
+      <h3>Logo don'ts</h3>
+      <div class="ds-dos">
+        <div class="ds-do ds-do--no"><div class="ds-do__img" style="background:var(--brand-charcoal)"><img src="assets/logo/hexagonpharm-symbol.png" alt=""></div><p>place on charcoal or photos</p></div>
+        <div class="ds-do ds-do--no"><div class="ds-do__img"><img src="assets/logo/hexagonpharm-symbol.png" alt="" style="transform:scaleX(1.5)"></div><p>stretch or distort</p></div>
+        <div class="ds-do ds-do--no"><div class="ds-do__img"><img src="assets/logo/hexagonpharm-symbol.png" alt="" style="transform:rotate(-20deg)"></div><p>rotate</p></div>
+        <div class="ds-do ds-do--no"><div class="ds-do__img"><img src="assets/logo/hexagonpharm-symbol.png" alt="" style="filter:hue-rotate(160deg)"></div><p>recolor</p></div>
+      </div>
+    </div>
+    <div class="ds-sub">
+      <h3>Hexagon motif</h3>
+      <p class="ds-note">The one signature shape: small markers before eyebrows and bullets, a soft amber hexagon behind pack shots, hex FAQ toggles. At most one large hexagon per view. No honeycomb wallpaper.</p>
+      <div class="hx-row" style="gap:var(--space-8)">
+        <span class="hx-hex"></span><span class="hx-hex hx-hex--md"></span><span class="hx-hex hx-hex--lg"></span>
+        <div class="hx-hexframe hx-hexframe--amber" style="width:120px;height:104px"></div>
+        <div class="hx-hexframe" style="width:120px;height:104px"></div>
+        <div class="hx-hexframe hx-hexframe--charcoal" style="width:120px;height:104px"></div>
+        <div class="hx-hexframe hx-hexframe--outline" style="width:120px;height:104px"><div><img src="assets/products/product-nanobee-tablets.png" alt="" style="height:80px"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPONENTS ================= -->
+<section id="components" class="ds-section">
+  <div class="hx-container">
+    <div class="hx-section-header">
+      <span class="hx-eyebrow"><span class="hx-hex"></span>Components</span>
+      <h2>Components</h2>
+      <p>Plain CSS classes in <code>components.css</code> mirror the React primitives in <code>components/</code>. Class names are shown under each one.</p>
+    </div>
+
+    <div class="ds-sub">
+      <h3>Button</h3>
+      <span class="ds-label">.hx-btn · --accent · --secondary · --ghost · --inverse · --sm · --lg · --block</span>
+      <div class="hx-row">
+        <button class="hx-btn">Primary</button>
+        <button class="hx-btn hx-btn--accent">Know more</button>
+        <button class="hx-btn hx-btn--secondary">All products</button>
+        <button class="hx-btn hx-btn--ghost">About product →</button>
+        <button class="hx-btn" disabled>Disabled</button>
+      </div>
+      <div class="hx-row">
+        <button class="hx-btn hx-btn--accent hx-btn--sm">Small</button>
+        <button class="hx-btn hx-btn--accent">Medium</button>
+        <button class="hx-btn hx-btn--accent hx-btn--lg">Large</button>
+        <span style="padding:12px;background:var(--surface-inverse);border-radius:var(--radius-control)"><button class="hx-btn hx-btn--inverse">Inverse</button></span>
+      </div>
+    </div>
+
+    <div class="ds-sub">
+      <h3>Badge</h3>
+      <span class="ds-label">.hx-badge · --dot · --available · --coming-soon · --discontinued · --dark · family tones</span>
+      <div class="hx-row">
+        <span class="hx-badge hx-badge--dot hx-badge--available">Available</span>
+        <span class="hx-badge hx-badge--dot hx-badge--coming-soon">Coming soon</span>
+        <span class="hx-badge hx-badge--dot hx-badge--discontinued">Discontinued</span>
+        <span class="hx-badge">Neutral</span>
+        <span class="hx-badge hx-badge--dark">New</span>
+        <span class="hx-badge hx-badge--nanobee">NanoBee</span>
+        <span class="hx-badge hx-badge--bacillus">Nano Bacillus</span>
+        <span class="hx-badge hx-badge--nanochest">NanoChest</span>
+        <span class="hx-badge hx-badge--gutis">Nano Gutis</span>
+        <span class="hx-badge hx-badge--jaguar">Black Jaguar</span>
+      </div>
+    </div>
+
+    <div class="ds-sub">
+      <h3>Input</h3>
+      <span class="ds-label">.hx-field · .hx-input · .hx-field--error</span>
+      <div class="ds-grid ds-grid--wide">
+        <label class="hx-field"><span class="hx-field__label">Email</span><input class="hx-input" type="email" placeholder="you@example.com"><span class="hx-field__hint">It’s free and not spammy.</span></label>
+        <label class="hx-field hx-field--error"><span class="hx-field__label">Phone</span><input class="hx-input" value="0106"><span class="hx-field__hint">Enter a full mobile number.</span></label>
+        <label class="hx-field" dir="rtl" lang="ar" style="font-family:var(--font-arabic)"><span class="hx-field__label">البريد الإلكتروني</span><input class="hx-input" placeholder="you@example.com"></label>
+        <label class="hx-field"><span class="hx-field__label">Disabled</span><input class="hx-input" disabled value="Read only"></label>
+      </div>
+    </div>
+
+    <div class="ds-sub">
+      <h3>Product card</h3>
+      <span class="ds-label">.hx-product-card</span>
+      <div class="ds-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--space-6)">
+        <a class="hx-product-card" href="#">
+          <div class="hx-product-card__media"><img src="assets/products/product-nanobee-tablets.png" alt="Nanobee tablets"><span class="hx-badge hx-badge--dot hx-badge--available">Available</span></div>
+          <div class="hx-product-card__body"><span class="hx-product-card__family">NanoBee</span><h4 class="hx-product-card__name">Nanobee Enteric Coated Tablets</h4><span class="hx-product-card__meta">Enteric coated tablets · 20 tablets</span>
+            <div class="hx-product-card__foot"><span></span><span class="hx-product-card__cta">About product →</span></div></div>
+        </a>
+        <a class="hx-product-card" href="#">
+          <div class="hx-product-card__media"><img src="assets/products/nano-gutis-box.jpeg" alt="Nano Gutis"><span class="hx-badge hx-badge--dot hx-badge--available">Available</span></div>
+          <div class="hx-product-card__body"><span class="hx-product-card__family">Nano Gutis</span><h4 class="hx-product-card__name">Nano Gutis Chewable Tablets</h4><span class="hx-product-card__meta">Orange flavor · 20 tablets</span>
+            <div class="hx-product-card__foot"><span></span><span class="hx-product-card__cta">About product →</span></div></div>
+        </a>
+        <a class="hx-product-card" href="#">
+          <div class="hx-product-card__media"><img src="assets/products/black-jaguar-box.png" alt="Black Jaguar"><span class="hx-badge hx-badge--dot hx-badge--available">Available</span></div>
+          <div class="hx-product-card__body"><span class="hx-product-card__family">Black Jaguar</span><h4 class="hx-product-card__name">Herba Black Jaguar</h4><span class="hx-product-card__meta">Sachets · 15 g sachet</span>
+            <div class="hx-product-card__foot"><span></span><span class="hx-product-card__cta">About product →</span></div></div>
+        </a>
+        <a class="hx-product-card" href="#">
+          <div class="hx-product-card__media"><span class="hx-product-card__meta">Approved product photo</span><span class="hx-badge hx-badge--dot hx-badge--coming-soon">Coming soon</span></div>
+          <div class="hx-product-card__body"><span class="hx-product-card__family">NanoBee</span><h4 class="hx-product-card__name">Nanobee Serum</h4><span class="hx-product-card__meta">Serum</span>
+            <div class="hx-product-card__foot"><span></span><span class="hx-product-card__cta">About product →</span></div></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="ds-sub">
+      <h3>Product family card</h3>
+      <span class="ds-label">.hx-family-card · --bacillus · --nanochest · --nanovita · --gutis · --jaguar</span>
+      <div class="ds-grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--space-6)">
+        <a class="hx-family-card" href="#"><div class="hx-family-card__text"><span class="hx-family-card__hex"></span><div class="hx-stack" style="gap:6px"><h3>NanoBee</h3><p>Bee venom and royal jelly, made smaller for better absorption.</p><span class="hx-family-card__link">6 products · Explore →</span></div></div><img src="assets/products/product-nanobee-tablets.png" alt=""></a>
+        <a class="hx-family-card hx-family-card--gutis" href="#"><div class="hx-family-card__text"><span class="hx-family-card__hex"></span><div class="hx-stack" style="gap:6px"><h3>Nano Gutis</h3><p>Where gut comfort begins.</p><span class="hx-family-card__link">1 product · Explore →</span></div></div><img src="assets/products/nano-gutis-box.jpeg" alt=""></a>
+        <a class="hx-family-card hx-family-card--jaguar" href="#"><div class="hx-family-card__text"><span class="hx-family-card__hex"></span><div class="hx-stack" style="gap:6px"><h3>Black Jaguar</h3><p>Feel the power of Jaguar.</p><span class="hx-family-card__link">1 product · Explore →</span></div></div><img src="assets/products/black-jaguar-sachet.png" alt=""></a>
+        <a class="hx-family-card hx-family-card--bacillus" href="#"><div class="hx-family-card__text"><span class="hx-family-card__hex"></span><div class="hx-stack" style="gap:6px"><h3>Nano Bacillus</h3><p>Drops and chewable tablets.</p><span class="hx-family-card__link">2 products · Explore →</span></div></div></a>
+        <a class="hx-family-card hx-family-card--nanochest" href="#"><div class="hx-family-card__text"><span class="hx-family-card__hex"></span><div class="hx-stack" style="gap:6px"><h3>NanoChest</h3><p>Syrup.</p><span class="hx-family-card__link">1 product · Explore →</span></div></div></a>
+        <a class="hx-family-card hx-family-card--nanovita" href="#"><div class="hx-family-card__text"><span class="hx-family-card__hex"></span><div class="hx-stack" style="gap:6px"><h3>NanoVita</h3><p>Vitamin water in five flavors.</p><span class="hx-family-card__link">Explore →</span></div></div></a>
+      </div>
+    </div>
+
+    <div class="ds-sub">
+      <h3>Product hero</h3>
+      <span class="ds-label">.hx-hero · .hx-hero.hx-dark</span>
+      <section class="hx-hero">
+        <div class="hx-hero__copy">
+          <span class="hx-badge hx-badge--dot hx-badge--available">Available</span>
+          <span class="hx-eyebrow">NanoBee</span>
+          <h1>Nanobee Enteric Coated Tablets</h1>
+          <p>Combine <b>bee venom and royal jelly</b> with advanced coating for effective health benefits — a natural solution to daily health challenges.</p>
+          <div class="hx-row"><button class="hx-btn hx-btn--accent hx-btn--lg">Where to buy</button><button class="hx-btn hx-btn--secondary hx-btn--lg">Composition</button></div>
+        </div>
+        <div class="hx-hero__media"><img src="assets/products/product-nanobee-tablets.png" alt="Nanobee tablets"></div>
+      </section>
+      <section class="hx-hero hx-dark">
+        <div class="hx-hero__copy">
+          <span class="hx-eyebrow">Black Jaguar</span>
+          <h1>Feel the power of Jaguar</h1>
+          <p>A natural dietary supplement for men, selected to support general health, energy and activity.</p>
+          <div class="hx-row"><button class="hx-btn hx-btn--accent hx-btn--lg">About product</button><button class="hx-btn hx-btn--inverse hx-btn--lg">All products</button></div>
+        </div>
+        <div class="hx-hero__media"><img src="assets/products/black-jaguar-box.png" alt="Black Jaguar box"></div>
+      </section>
+    </div>
+
+    <div class="ds-two">
+      <div class="ds-sub">
+        <h3>Benefit list</h3>
+        <span class="ds-label">.hx-benefits · --2</span>
+        <ul class="hx-benefits">
+          <li>Strengthening the immune system</li>
+          <li>Improve digestive health</li>
+          <li>Memory activation</li>
+        </ul>
+      </div>
+      <div class="ds-sub">
+        <h3>Ingredient panel</h3>
+        <span class="ds-label">.hx-panel</span>
+        <div class="hx-panel">
+          <div class="hx-panel__head"><span class="hx-hex hx-hex--md"></span><h4>Composition</h4></div>
+          <div class="hx-panel__row"><div><span class="hx-panel__name">Bee venom</span><span class="hx-panel__role">Active ingredient</span></div></div>
+          <div class="hx-panel__row"><div><span class="hx-panel__name">Royal jelly</span><span class="hx-panel__role">Nano lyophilized</span></div></div>
+          <div class="hx-panel__row"><div><span class="hx-panel__name">Zinc oxide</span><span class="hx-panel__role">Skin protection</span></div><span class="hx-panel__amount">15%</span></div>
+          <div class="hx-panel__note">Consult your doctor before use if you are allergic to bee stings.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-two">
+      <div class="ds-sub">
+        <h3>Product gallery</h3>
+        <span class="ds-label">.hx-gallery</span>
+        <div class="hx-gallery" data-gallery>
+          <div class="hx-gallery__main"><img src="assets/products/black-jaguar-box.png" alt="Black Jaguar"></div>
+          <div class="hx-gallery__thumbs">
+            <button aria-current="true"><img src="assets/products/black-jaguar-box.png" alt=""></button>
+            <button><img src="assets/products/black-jaguar-sachet.png" alt=""></button>
+            <button><img src="assets/products/black-jaguar-sheet.jpeg" alt=""></button>
+          </div>
+        </div>
+      </div>
+      <div class="hx-stack" style="gap:var(--space-8)">
+        <div class="ds-sub">
+          <h3>FAQ</h3>
+          <span class="ds-label">.hx-faq (native &lt;details&gt;)</span>
+          <div class="hx-faq">
+            <details open><summary>Are bee venom products safe for daily use?</summary><p>Use them with caution, especially if you are allergic to bee stings. Consult a doctor before daily use, particularly if you have a medical condition.</p></details>
+            <details><summary>Can they be used with other medications?</summary><p>In most cases yes, but always check with a healthcare provider to avoid interactions.</p></details>
+            <details><summary>Why nanotechnology?</summary><p>Nano-sized formulations dissolve better, so your body gets more of the benefit.</p></details>
+          </div>
+        </div>
+        <div class="ds-sub">
+          <h3>Download panel</h3>
+          <span class="ds-label">.hx-downloads · .hx-download</span>
+          <div class="hx-downloads">
+            <div><h4>Professional resources</h4><p style="font-size:14px;color:var(--text-secondary)">For pharmacists and physicians.</p></div>
+            <a class="hx-download" href="#"><span class="hx-download__type">PDF</span><span><span class="hx-download__name">Nanobee product sheet</span><span class="hx-download__size">1.2 MB</span></span><span class="hx-download__cta">Download ↓</span></a>
+            <a class="hx-download" href="#"><span class="hx-download__type">PDF</span><span><span class="hx-download__name">Black Jaguar leaflet</span><span class="hx-download__size">840 KB</span></span><span class="hx-download__cta">Download ↓</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-sub">
+      <h3>CTA banner</h3>
+      <span class="ds-label">.hx-cta · --light</span>
+      <section class="hx-cta"><div class="hx-stack" style="gap:8px"><h3>Better absorption = better results</h3><p>Get product news and launches. It’s free and not spammy.</p></div><button class="hx-btn hx-btn--accent hx-btn--lg">Subscribe</button></section>
+      <section class="hx-cta hx-cta--light"><div class="hx-stack" style="gap:8px"><h3>Find Hexagon Pharm near you</h3><p>Available in pharmacies across Egypt.</p></div><button class="hx-btn hx-btn--lg">Where to buy</button></section>
+    </div>
+
+    <div class="ds-sub">
+      <h3>Site header and footer</h3>
+      <span class="ds-label">.hx-header · .hx-footer</span>
+      <div style="border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden">
+        <header class="hx-header" style="position:static">
+          <a class="hx-header__brand" href="#"><img src="assets/logo/hexagonpharm-symbol.png" alt="" height="44"><img src="assets/logo/hexagonpharm-wordmark.png" alt="Hexagon Pharm" height="18"></a>
+          <nav><a href="#" aria-current="page">Home</a><a href="#">About</a><a href="#">Products</a><a href="#">Innovation</a><a href="#">Quality</a><a href="#">Contact</a></nav>
+          <div class="hx-header__tools"><button class="hx-lang" lang="ar">عربي</button><button class="hx-btn hx-btn--sm">Shop</button></div>
+        </header>
+        <footer class="hx-footer">
+          <div class="hx-footer__cols">
+            <div class="hx-footer__col"><div class="hx-footer__logo"><img src="assets/logo/hexagonpharm-logo.png" alt="Hexagon Pharm" height="84"></div><p style="font-size:14px;max-width:300px">We are committed to providing natural, bee-derived solutions to promote health and vitality.</p></div>
+            <div class="hx-footer__col"><h4>Our products</h4><a href="#">NanoBee</a><a href="#">Nano Bacillus</a><a href="#">NanoChest</a><a href="#">NanoVita</a></div>
+            <div class="hx-footer__col"><h4>Company</h4><a href="#">About</a><a href="#">Innovation</a><a href="#">Quality</a><a href="#">Contact</a></div>
+            <div class="hx-footer__col"><h4>Contact information</h4><a href="#">Association Land, Unit 13, Plot 21, Ismailia, Egypt</a><a href="#">+201064103537</a><a href="#">Info@hexagonpharm.com</a></div>
+          </div>
+          <div class="hx-footer__bottom"><span>© 2026 Hexagon Pharm. All rights reserved.</span><span>Facebook · Instagram</span></div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APP SCREENS ================= -->
+<section id="app" class="ds-section" style="background:var(--surface-sunken)">
+  <div class="hx-container">
+    <div class="hx-section-header hx-section-header--center">
+      <span class="hx-eyebrow"><span class="hx-hex"></span>Mobile</span>
+      <h2>App screens</h2>
+      <p>The same components at 375px on the 4-column mobile grid. <code>.hx-app-bar</code> and <code>.hx-tab-bar</code> are mobile additions built from the system’s tokens.</p>
+    </div>
+    <div class="ds-phones">
+      <!-- Home -->
+      <div class="ds-phone">
+        <div class="hx-app-bar"><span class="hx-header__brand"><img src="assets/logo/hexagonpharm-symbol.png" alt="" height="30"><img src="assets/logo/hexagonpharm-wordmark.png" alt="Hexagon Pharm" height="12"></span><button class="hx-lang" lang="ar">عربي</button></div>
+        <div class="ds-phone__scroll">
+          <section class="hx-hero hx-dark">
+            <div class="hx-hero__copy"><span class="hx-eyebrow">Scientific innovation</span><h1>Nature, made smaller</h1><p style="font-size:15px">From research to relief, we bring you the healing power of nature.</p><button class="hx-btn hx-btn--accent hx-btn--block">All products</button></div>
+          </section>
+          <div class="hx-section-header"><span class="hx-eyebrow"><span class="hx-hex"></span>Families</span><h2 style="font-size:24px">Our product families</h2></div>
+          <a class="hx-family-card" href="#"><div class="hx-family-card__text"><span class="hx-family-card__hex"></span><div class="hx-stack" style="gap:4px"><h3>NanoBee</h3><span class="hx-family-card__link">6 products · Explore →</span></div></div><img src="assets/products/product-nanobee-tablets.png" alt=""></a>
+          <a class="hx-family-card hx-family-card--gutis" href="#"><div class="hx-family-card__text"><span class="hx-family-card__hex"></span><div class="hx-stack" style="gap:4px"><h3>Nano Gutis</h3><span class="hx-family-card__link">1 product · Explore →</span></div></div><img src="assets/products/nano-gutis-box.jpeg" alt=""></a>
+          <a class="hx-family-card hx-family-card--jaguar" href="#"><div class="hx-family-card__text"><span class="hx-family-card__hex"></span><div class="hx-stack" style="gap:4px"><h3>Black Jaguar</h3><span class="hx-family-card__link">1 product · Explore →</span></div></div><img src="assets/products/black-jaguar-sachet.png" alt=""></a>
+        </div>
+        <nav class="hx-tab-bar"><a href="#" aria-current="page">Home</a><a href="#">Products</a><a href="#">Learn</a><a href="#">Contact</a></nav>
+      </div>
+      <!-- Product detail -->
+      <div class="ds-phone">
+        <div class="hx-app-bar"><a href="#" style="font-weight:600;color:var(--text-primary)">‹ Products</a><span class="hx-badge hx-badge--nanobee">NanoBee</span></div>
+        <div class="ds-phone__scroll">
+          <div class="hx-gallery__main" style="aspect-ratio:1.2/1"><img src="assets/products/product-nanobee-tablets.png" alt="Nanobee tablets"></div>
+          <div class="hx-stack" style="gap:10px">
+            <span class="hx-badge hx-badge--dot hx-badge--available" style="width:fit-content">Available</span>
+            <h1 style="font-size:26px;font-weight:800">Nanobee Enteric Coated Tablets</h1>
+            <p style="font-size:15px">Combine <b>bee venom and royal jelly</b> with advanced coating for effective health benefits.</p>
+          </div>
+          <div class="ds-sub"><h3 style="font-size:17px">How it helps you</h3>
+            <ul class="hx-benefits"><li>Strengthening the immune system</li><li>Improve digestive health</li><li>Memory activation</li></ul></div>
+          <div class="hx-panel">
+            <div class="hx-panel__head"><span class="hx-hex hx-hex--md"></span><h4>Composition</h4></div>
+            <div class="hx-panel__row"><div><span class="hx-panel__name">Bee venom</span><span class="hx-panel__role">Active ingredient</span></div></div>
+            <div class="hx-panel__row"><div><span class="hx-panel__name">Royal jelly</span><span class="hx-panel__role">Nano lyophilized</span></div></div>
+            <div class="hx-panel__note">Consult your doctor before use if you are allergic to bee stings.</div>
+          </div>
+          <button class="hx-btn hx-btn--accent hx-btn--lg hx-btn--block">Where to buy</button>
+        </div>
+        <nav class="hx-tab-bar"><a href="#">Home</a><a href="#" aria-current="page">Products</a><a href="#">Learn</a><a href="#">Contact</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOICE ================= -->
+<section id="voice" class="ds-section" style="border:none">
+  <div class="hx-container">
+    <div class="hx-section-header">
+      <span class="hx-eyebrow"><span class="hx-hex"></span>Content</span>
+      <h2>Voice and rules</h2>
+      <p>Scientific, confident, human, optimistic. Explain technology in plain words.</p>
+    </div>
+    <div class="ds-two">
+      <div class="ds-panel ds-sub">
+        <h3>Do</h3>
+        <ul class="hx-benefits">
+          <li>“We” for the company, “you/your” for the reader.</li>
+          <li>Sentence case for headings and buttons. Product names keep their casing: NanoBee, Nano Bacillus, NanoChest, NanoVita.</li>
+          <li>One message per block; 3–5 short benefit bullets; bold the key ingredient.</li>
+          <li>English and Arabic with true RTL.</li>
+          <li>Pair every bee-venom product with an allergy / consult-your-doctor line.</li>
+        </ul>
+      </div>
+      <div class="ds-panel ds-sub">
+        <h3>Don't</h3>
+        <ul class="hx-benefits">
+          <li>Invent ingredients, doses, CFU counts, prices, statuses or clinical stats — label-approved claims only.</li>
+          <li>Use emoji or exclamation-heavy hype.</li>
+          <li>Use gradients, textures, cartoon bees, hospital crosses, molecule clip-art or before/after images.</li>
+          <li>Fill a whole page with amber.</li>
+          <li>Typeset the wordmark or use the bee as an icon.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:var(--fs-small);color:var(--text-secondary)">Exported from the Hexagon Pharm Design System artifact on 15 December 2026. Fonts are Google Fonts substitutes; family colors are proposed, not official. Confirm whether the product is “Herba” or “Hexa” Black Jaguar.</p>
+  </div>
+</section>
+
+<script>
+  // Color swatches: read each token's live value from the stylesheet
+  const root = getComputedStyle(document.documentElement);
+  document.querySelectorAll('[data-swatches]').forEach(grid => {
+    grid.dataset.swatches.split(',').forEach(entry => {
+      const [token, label] = entry.split(':');
+      const value = root.getPropertyValue(token).trim();
+      const el = document.createElement('div');
+      el.className = 'ds-swatch';
+      el.innerHTML = `<div class="ds-swatch__chip" style="background:var(${token})"></div>
+        <div class="ds-swatch__meta"><b>${label || token.replace('--','')}</b><code>${token}</code><code>${value.toUpperCase()}</code></div>`;
+      grid.appendChild(el);
+    });
+  });
+  // Spacing scale
+  const sp = document.getElementById('spacing');
+  [1,2,3,4,5,6,8,10,12,16,20,24].forEach(n => {
+    const v = root.getPropertyValue('--space-' + n).trim();
+    sp.insertAdjacentHTML('beforeend', `<div class="ds-space-row"><code>--space-${n} · ${v}</code><div class="ds-space-bar" style="width:${v}"></div></div>`);
+  });
+  // Gallery thumbnails
+  document.querySelectorAll('[data-gallery]').forEach(g => {
+    const main = g.querySelector('.hx-gallery__main img');
+    g.querySelectorAll('.hx-gallery__thumbs button').forEach(b => b.addEventListener('click', () => {
+      g.querySelectorAll('.hx-gallery__thumbs button').forEach(x => x.removeAttribute('aria-current'));
+      b.setAttribute('aria-current', 'true');
+      main.src = b.querySelector('img').src;
+    }));
+  });
+</script>
+</body>
+</html>

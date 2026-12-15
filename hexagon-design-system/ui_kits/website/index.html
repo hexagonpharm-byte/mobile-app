@@ -1,0 +1,21 @@
+<!-- @dsCard group="Corporate website" viewport="1280x900" name="Website — click-through" subtitle="Home, Products, Product detail, About" -->
+<!doctype html><html><head><meta charset="utf-8"><title>Hexagon Pharm — Website UI kit</title><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script></head><body><div id="root"></div>
+<script type="text/babel" src="data.jsx"></script><script type="text/babel" src="Home.jsx"></script><script type="text/babel" src="Products.jsx"></script><script type="text/babel" src="ProductDetail.jsx"></script><script type="text/babel" src="About.jsx"></script>
+<script type="text/babel">
+const {SiteHeader,SiteFooter}=window.HexagonPharmDesignSystem_136ef4;
+function App(){
+  const [page,setPage]=React.useState(localStorage.getItem('hp-page')||'Home');
+  const [pid,setPid]=React.useState(localStorage.getItem('hp-pid')||'nanobee-tablets');
+  const [cart,setCart]=React.useState(0);
+  const go=p=>{const t=p==='Innovation'||p==='Quality'||p==='Contact'?'Home':p;setPage(t);localStorage.setItem('hp-page',t);window.scrollTo(0,0)};
+  const openProduct=id=>{setPid(id);localStorage.setItem('hp-pid',id);go('Detail')};
+  return <div><SiteHeader active={page==='Detail'?'Products':page} onNavigate={go} assetBase="../../assets/logo/" cartCount={cart} onCta={()=>go('Products')}/>
+    <main>{page==='Home'&&<Home go={go} openProduct={openProduct}/>}{page==='Products'&&<Products openProduct={openProduct}/>}{page==='Detail'&&<ProductDetail id={pid} go={go} addToCart={()=>setCart(c=>c+1)}/>}{page==='About'&&<About go={go}/>}</main>
+    <SiteFooter assetBase="../../assets/logo/"/></div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

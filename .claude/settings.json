@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./**/*.jks)",
+      "Read(./**/*.keystore)",
+      "Read(./**/key.properties)",
+      "Read(./**/.env)",
+      "Read(./**/secrets.json)",
+      "Read(~/AppData/Roaming/Microsoft/UserSecrets/**)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(dotnet ef database drop *)",
+      "Bash(dotnet ef migrations remove *)",
+      "Bash(dotnet user-secrets list*)"
+    ]
+  }
+}

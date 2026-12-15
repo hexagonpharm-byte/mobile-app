@@ -1,0 +1,51 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "logo": {
+      "files": {},
+      "name": "logo",
+      "order": []
+    },
+    "notes": {
+      "files": {},
+      "name": "notes",
+      "order": []
+    },
+    "products": {
+      "files": {},
+      "name": "products",
+      "order": []
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-25T19:15:48.489Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/ui_kits/website/README.md",
+      "project/uploads/HexagonPharm_Claude_Design_System.md"
+    ]
+  },
+  "editing": "off",
+  "groups": [
+    "logo",
+    "notes",
+    "products"
+  ],
+  "layout": "files",
+  "libraries": [],
+  "namespace": "HexagonPharmDesignSystem_136ef4",
+  "sections": {},
+  "source": {
+    "app": "claude-design",
+    "exportedAt": "2026-11-25T19:15:48.489Z",
+    "map": "project/migration-map.json",
+    "projectId": "136ef40b-3836-4a9b-98f7-c49eff2b7443",
+    "url": "https://claude.ai/design/p/136ef40b-3836-4a9b-98f7-c49eff2b7443",
+    "v": 1
+  },
+  "title": "Hexagon Pharm Design System"
+}

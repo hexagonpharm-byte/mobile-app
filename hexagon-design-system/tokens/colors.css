@@ -1,0 +1,27 @@
+:root{
+/* Brand — sampled from official logo */
+--brand-charcoal:#1A1813;--brand-amber:#F29609;
+/* Amber scale */
+--amber-50:#FFF8EB;--amber-100:#FFF1D8;--amber-200:#FFDFA6;--amber-300:#FBC566;--amber-400:#F6AD32;--amber-500:#F29609;--amber-600:#D27E00;--amber-700:#A86200;--amber-800:#7A4700;
+/* Warm neutrals */
+--neutral-0:#FFFFFF;--neutral-25:#FAF9F6;--neutral-50:#F4F1EB;--neutral-100:#E9E3D8;--neutral-200:#D6CEC0;--neutral-400:#A39C90;--neutral-500:#817B70;--neutral-600:#5E5950;--neutral-700:#34312B;--neutral-800:#25221D;--neutral-900:#1A1813;
+/* Semantic */
+--success:#2E7D4F;--success-soft:#E3F2E8;--warning:#B86E00;--warning-soft:#FFF1D8;--danger:#B3261E;--danger-soft:#FBE4E2;--info:#2A6F8F;--info-soft:#E2F0F6;
+/* Product-family accents (proposed, not official) */
+--family-nanobee:#F29609;--family-nanobee-soft:#FFF1D8;
+--family-bacillus:#1E9C8C;--family-bacillus-soft:#DFF3F0;
+--family-nanochest:#6E8B3D;--family-nanochest-soft:#EDF2E2;
+/* Sampled from supplied packaging */
+--family-gutis:#2F8FD8;--family-gutis-soft:#E1F0FB;--gutis-pink:#E94B8A;--gutis-orange:#F08A1C;
+--family-jaguar:#C9962B;--family-jaguar-soft:#F5ECD8;--jaguar-black:#0E0D0B;
+/* NanoVita flavor identifiers */
+--vita-pinacolada:#14A3A8;--vita-berry:#C2185B;--vita-watermelon:#3FA34D;--vita-mango:#F5A300;--vita-water:#9FD6EE;
+
+/* Semantic aliases */
+--text-primary:var(--neutral-900);--text-heading:var(--neutral-900);--text-body:var(--neutral-700);--text-secondary:var(--neutral-500);--text-inverse:var(--neutral-25);--text-accent:var(--amber-700);
+--surface-page:var(--neutral-25);--surface-warm:var(--neutral-25);--surface-white:var(--neutral-0);--surface-card:var(--neutral-0);--surface-sunken:var(--neutral-50);--surface-highlight:var(--amber-100);--surface-inverse:var(--neutral-900);--surface-inverse-2:var(--neutral-700);
+--border-subtle:var(--neutral-100);--border-strong:var(--neutral-200);--border-inverse:#3A362F;
+--accent:var(--amber-500);--accent-hover:var(--amber-600);--accent-press:var(--amber-700);--accent-soft:var(--amber-100);--on-accent:var(--neutral-900);
+--action-primary:var(--neutral-900);--action-primary-hover:var(--neutral-700);--on-action-primary:var(--neutral-25);
+--focus-ring:0 0 0 3px rgba(242,150,9,.45);
+}

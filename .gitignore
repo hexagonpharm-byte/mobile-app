@@ -1,0 +1,39 @@
+# Secrets and signing (never commit)
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
+!.env.example
+secrets.json
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+.pub-cache/
+
+# Android
+.gradle/
+local.properties
+*.iml
+captures/
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# Editors / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+Thumbs.db
+.DS_Store

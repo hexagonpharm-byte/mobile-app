@@ -1,0 +1,29 @@
+# Progress
+
+Claude updates this file at every GATE. Status: NOT STARTED / IN PROGRESS / WAITING FOR APPROVAL / DONE / BLOCKED.
+
+**Current phase:** 0
+
+| Phase | Name | Status | Notes |
+|---|---|---|---|
+| 0 | Kickoff: decisions | NOT STARTED | |
+| 1 | Set up the Windows PC | NOT STARTED | |
+| 2 | API documentation → SPEC | NOT STARTED | |
+| 3 | Backend skeleton | NOT STARTED | |
+| 4 | Database (Code First) | NOT STARTED | |
+| 5 | Business layer | NOT STARTED | |
+| 6 | API endpoints + login | NOT STARTED | |
+| 7 | Backend verification (company review) | NOT STARTED | |
+| 8 | Flutter skeleton | NOT STARTED | |
+| 9 | App features | NOT STARTED | |
+| 10 | End-to-end test on a real phone | NOT STARTED | |
+| 11 | Hardening + security (company review) | NOT STARTED | |
+| 12 | Release preparation | NOT STARTED | |
+
+## Phase 9 features
+| Feature | Status | Tested on real phone |
+|---|---|---|
+| Login | NOT STARTED | |
+
+## Session log
+<!-- One line per session: date — phase — what was done — what is next. -->

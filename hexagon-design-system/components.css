@@ -1,0 +1,220 @@
+/* Hexagon Pharm — component classes (plain CSS port of components/*.jsx).
+   Load after styles.css. Every value comes from the tokens in tokens/*.css. */
+
+/* ---------- Layout ---------- */
+.hx-container{max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)}
+.hx-stack{display:grid;gap:var(--space-4)}
+.hx-row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+
+/* ---------- Hexagon marker ---------- */
+.hx-hex{display:inline-block;flex-shrink:0;width:12px;height:10px;clip-path:var(--hex-clip);background:var(--brand-amber)}
+.hx-hex--md{width:16px;height:14px}
+.hx-hex--lg{width:28px;height:24px}
+
+/* ---------- Button ---------- */
+.hx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;padding:12px 20px;
+  font-family:var(--font-body);font-weight:600;font-size:15px;line-height:1;letter-spacing:.01em;border-radius:var(--radius-control);
+  border:1px solid transparent;background:var(--action-primary);color:var(--on-action-primary);text-decoration:none;cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+.hx-btn:hover{background:var(--action-primary-hover);text-decoration:none;color:var(--on-action-primary)}
+.hx-btn:active{transform:scale(.98)}
+.hx-btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.hx-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.hx-btn--accent{background:var(--accent);color:var(--on-accent)}
+.hx-btn--accent:hover{background:var(--accent-hover);color:var(--on-accent)}
+.hx-btn--secondary{background:var(--surface-white);color:var(--text-primary);border-color:var(--border-strong)}
+.hx-btn--secondary:hover{background:var(--surface-sunken);color:var(--text-primary)}
+.hx-btn--ghost{background:transparent;color:var(--text-primary)}
+.hx-btn--ghost:hover{background:var(--accent-soft);color:var(--text-primary)}
+.hx-btn--inverse{background:var(--neutral-25);color:var(--text-primary)}
+.hx-btn--inverse:hover{background:var(--neutral-0);color:var(--text-primary)}
+.hx-btn--sm{min-height:36px;padding:8px 14px;font-size:13px}
+.hx-btn--lg{min-height:52px;padding:16px 28px;font-size:16px}
+.hx-btn--block{display:flex;width:100%}
+
+/* ---------- Badge ---------- */
+.hx-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--radius-pill);background:var(--neutral-50);color:var(--text-primary);
+  font-family:var(--font-body);font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.02em;white-space:nowrap}
+.hx-badge--dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.hx-badge--available{background:var(--success-soft);color:var(--success)}
+.hx-badge--coming-soon{background:var(--amber-100);color:var(--amber-800)}
+.hx-badge--coming-soon.hx-badge--dot::before{background:var(--brand-amber)}
+.hx-badge--discontinued{background:var(--neutral-50);color:var(--neutral-600)}
+.hx-badge--discontinued.hx-badge--dot::before{background:var(--neutral-400)}
+.hx-badge--dark{background:var(--brand-charcoal);color:var(--neutral-25)}
+.hx-badge--nanobee{background:var(--family-nanobee-soft);color:var(--amber-800)}
+.hx-badge--bacillus{background:var(--family-bacillus-soft);color:#11665B}
+.hx-badge--nanochest{background:var(--family-nanochest-soft);color:#4A5F27}
+.hx-badge--gutis{background:var(--family-gutis-soft);color:#145A8F}
+.hx-badge--jaguar{background:var(--jaguar-black);color:var(--family-jaguar)}
+
+/* ---------- Input ---------- */
+.hx-field{display:grid;gap:6px;font-family:var(--font-body)}
+.hx-field__label{font-size:13px;font-weight:600;color:var(--text-primary)}
+.hx-input{height:44px;padding:0 14px;border-radius:var(--radius-control);border:1px solid var(--border-strong);background:var(--surface-white);
+  color:var(--text-primary);font-size:15px;font-family:inherit;outline:none;transition:box-shadow var(--dur-fast),border-color var(--dur-fast)}
+.hx-input:focus{border-color:var(--brand-amber);box-shadow:var(--focus-ring)}
+.hx-input:disabled{background:var(--surface-sunken)}
+.hx-field__hint{font-size:12px;color:var(--text-secondary)}
+.hx-field--error .hx-input{border-color:var(--danger);box-shadow:none}
+.hx-field--error .hx-field__hint{color:var(--danger)}
+
+/* ---------- Eyebrow / section header ---------- */
+.hx-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-overline);font-weight:700;letter-spacing:var(--ls-overline);text-transform:uppercase;color:var(--text-accent)}
+.hx-section-header{display:grid;gap:10px;max-width:640px}
+.hx-section-header h2{font-weight:800;font-size:var(--fs-h2);line-height:1.15}
+.hx-section-header--center{margin:0 auto;text-align:center;justify-items:center}
+.hx-dark .hx-eyebrow{color:var(--brand-amber)}
+.hx-dark h1,.hx-dark h2,.hx-dark h3{color:var(--neutral-25)}
+.hx-dark p{color:var(--neutral-200)}
+
+/* ---------- HexFrame ---------- */
+.hx-hexframe{width:160px;height:139px;clip-path:var(--hex-clip);display:grid;place-items:center;background:var(--amber-100)}
+.hx-hexframe--amber{background:var(--brand-amber)}
+.hx-hexframe--charcoal{background:var(--brand-charcoal)}
+.hx-hexframe--outline{background:var(--brand-charcoal)}
+.hx-hexframe--outline>*{width:calc(100% - 8px);height:calc(100% - 8px);clip-path:var(--hex-clip);background:var(--surface-white);display:grid;place-items:center;overflow:hidden}
+
+/* ---------- Product card ---------- */
+.hx-product-card{display:flex;flex-direction:column;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden;
+  text-decoration:none;color:inherit;box-shadow:var(--shadow-1);transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+.hx-product-card:hover{box-shadow:var(--shadow-3);transform:translateY(-2px);text-decoration:none;color:inherit}
+.hx-product-card__media{aspect-ratio:1/1;background:var(--surface-warm);display:grid;place-items:center;position:relative}
+.hx-product-card__media img{width:78%;height:78%;object-fit:contain}
+.hx-product-card__media .hx-badge{position:absolute;top:12px;left:12px}
+.hx-product-card__body{padding:16px 18px 18px;display:grid;gap:6px;flex:1}
+.hx-product-card__family{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-accent)}
+.hx-product-card__name{font-size:17px;font-weight:700;line-height:1.3}
+.hx-product-card__meta{font-size:13px;color:var(--text-secondary)}
+.hx-product-card__foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.hx-product-card__price{font-family:var(--font-heading);font-weight:700;font-size:16px;color:var(--text-primary)}
+.hx-product-card__cta{font-size:13px;font-weight:600;color:var(--text-accent)}
+.hx-product-card:hover .hx-product-card__cta{color:var(--text-primary)}
+
+/* ---------- Product family card ---------- */
+.hx-family-card{--fam:var(--family-nanobee);--fam-soft:var(--family-nanobee-soft);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;min-height:200px;padding:24px;
+  border-radius:var(--radius-card);background:var(--fam-soft);text-decoration:none;color:inherit;overflow:hidden;transition:box-shadow var(--dur-base) var(--ease-out)}
+.hx-family-card:hover{box-shadow:var(--shadow-2);text-decoration:none;color:inherit}
+.hx-family-card__text{display:grid;gap:8px;align-self:stretch;align-content:space-between}
+.hx-family-card__hex{width:28px;height:24px;clip-path:var(--hex-clip);background:var(--fam)}
+.hx-family-card h3{font-weight:800;font-size:26px}
+.hx-family-card p{font-size:14px;line-height:1.5;max-width:280px}
+.hx-family-card__link{font-size:13px;font-weight:600;color:var(--text-primary)}
+.hx-family-card img{height:150px;object-fit:contain;transition:transform var(--dur-slow) var(--ease-out)}
+.hx-family-card:hover img{transform:translateY(-4px)}
+.hx-family-card--bacillus{--fam:var(--family-bacillus);--fam-soft:var(--family-bacillus-soft)}
+.hx-family-card--nanochest{--fam:var(--family-nanochest);--fam-soft:var(--family-nanochest-soft)}
+.hx-family-card--nanovita{--fam:var(--vita-pinacolada);--fam-soft:#DDF3F3}
+.hx-family-card--gutis{--fam:var(--family-gutis);--fam-soft:var(--family-gutis-soft)}
+.hx-family-card--jaguar{--fam:var(--family-jaguar);--fam-soft:var(--jaguar-black)}
+.hx-family-card--jaguar h3{color:var(--family-jaguar)}
+.hx-family-card--jaguar p{color:var(--neutral-200)}
+.hx-family-card--jaguar .hx-family-card__link{color:var(--neutral-25)}
+
+/* ---------- Product hero ---------- */
+.hx-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding:56px 48px;border-radius:var(--radius-lg);
+  background:var(--surface-white);border:1px solid var(--border-subtle)}
+.hx-hero__copy{display:grid;gap:18px;justify-items:start}
+.hx-hero h1{font-weight:800;font-size:44px;line-height:1.1;letter-spacing:var(--ls-display)}
+.hx-hero p{font-size:17px;max-width:520px}
+.hx-hero__media{display:grid;place-items:center;position:relative;min-height:320px}
+.hx-hero__media::before{content:"";position:absolute;width:86%;aspect-ratio:1.15/1;clip-path:var(--hex-clip);background:var(--amber-100)}
+.hx-hero__media img{position:relative;max-height:380px;max-width:90%;object-fit:contain}
+.hx-hero.hx-dark{background:var(--surface-inverse);border:none}
+.hx-hero.hx-dark .hx-hero__media::before{background:var(--surface-inverse-2)}
+
+/* ---------- Benefit list ---------- */
+.hx-benefits{list-style:none;margin:0;padding:0;display:grid;gap:12px 24px}
+.hx-benefits li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5}
+.hx-benefits li::before{content:"";flex-shrink:0;width:16px;height:14px;margin-top:4px;clip-path:var(--hex-clip);background:var(--brand-amber)}
+.hx-benefits--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---------- Ingredient panel ---------- */
+.hx-panel{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden}
+.hx-panel__head{padding:16px 20px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:10px}
+.hx-panel__head h4{font-size:17px;font-weight:700}
+.hx-panel__row{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 20px}
+.hx-panel__row+.hx-panel__row{border-top:1px solid var(--border-subtle)}
+.hx-panel__name{font-weight:600;font-size:15px;color:var(--text-primary);display:block}
+.hx-panel__role{font-size:13px;color:var(--text-secondary)}
+.hx-panel__amount{font-family:var(--font-mono);font-size:13px;color:var(--text-primary);align-self:center}
+.hx-panel__note{padding:12px 20px;background:var(--surface-sunken);font-size:12px;color:var(--text-secondary)}
+
+/* ---------- Gallery ---------- */
+.hx-gallery{display:grid;gap:12px}
+.hx-gallery__main{aspect-ratio:1/1;background:var(--surface-warm);border:1px solid var(--border-subtle);border-radius:var(--radius-card);display:grid;place-items:center;overflow:hidden}
+.hx-gallery__main img{width:82%;height:82%;object-fit:contain}
+.hx-gallery__thumbs{display:flex;gap:10px}
+.hx-gallery__thumbs button{width:68px;height:68px;padding:0;border-radius:var(--radius-control);background:var(--surface-warm);cursor:pointer;overflow:hidden;border:1px solid var(--border-subtle);display:grid;place-items:center}
+.hx-gallery__thumbs button[aria-current="true"]{border:2px solid var(--brand-amber)}
+.hx-gallery__thumbs img{width:80%;height:80%;object-fit:contain}
+
+/* ---------- FAQ ---------- */
+.hx-faq{border-top:1px solid var(--border-subtle)}
+.hx-faq details{border-bottom:1px solid var(--border-subtle)}
+.hx-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;
+  font-family:var(--font-heading);font-weight:700;font-size:17px;color:var(--text-heading)}
+.hx-faq summary::-webkit-details-marker{display:none}
+.hx-faq summary::after{content:"+";flex-shrink:0;width:28px;height:24px;clip-path:var(--hex-clip);background:var(--surface-sunken);display:grid;place-items:center;
+  font-family:var(--font-body);font-size:16px;color:var(--text-primary);transition:background var(--dur-base)}
+.hx-faq details[open] summary::after{content:"\2212";background:var(--brand-amber)}
+.hx-faq details p{padding:0 48px 20px 0;font-size:15px}
+
+/* ---------- CTA banner ---------- */
+.hx-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:40px 44px;border-radius:var(--radius-lg);position:relative;overflow:hidden;background:var(--surface-inverse)}
+.hx-cta::before{content:"";position:absolute;right:-40px;top:-30px;width:220px;height:190px;clip-path:var(--hex-clip);background:var(--surface-inverse-2);opacity:.6}
+.hx-cta>*{position:relative}
+.hx-cta h3{font-weight:800;font-size:28px;color:var(--neutral-25)}
+.hx-cta p{font-size:15px;color:var(--neutral-200)}
+.hx-cta--light{background:var(--surface-highlight)}
+.hx-cta--light::before{background:var(--amber-200)}
+.hx-cta--light h3{color:var(--text-heading)}
+.hx-cta--light p{color:var(--text-body)}
+
+/* ---------- Download panel ---------- */
+.hx-downloads{background:var(--surface-sunken);border-radius:var(--radius-card);padding:24px;display:grid;gap:16px}
+.hx-downloads h4{font-size:18px;font-weight:700}
+.hx-download{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;background:var(--surface-white);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-control);text-decoration:none;color:inherit}
+.hx-download:hover{text-decoration:none;color:inherit;border-color:var(--border-strong)}
+.hx-download__type{font-family:var(--font-mono);font-size:11px;font-weight:500;padding:4px 6px;border-radius:var(--radius-xs);background:var(--brand-charcoal);color:var(--neutral-25)}
+.hx-download__name{font-weight:600;font-size:14px;color:var(--text-primary);display:block}
+.hx-download__size{font-size:12px;color:var(--text-secondary)}
+.hx-download__cta{font-size:13px;font-weight:600;color:var(--text-accent)}
+
+/* ---------- Header / footer ---------- */
+.hx-header{height:var(--header-h);display:flex;align-items:center;gap:32px;padding:0 32px;background:var(--surface-white);border-bottom:1px solid var(--border-subtle);position:sticky;top:0;z-index:10}
+.hx-header__brand{display:flex;align-items:center;gap:10px}
+.hx-header nav{display:flex;gap:4px;flex:1;justify-content:center}
+.hx-header nav a{padding:8px 14px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--text-primary)}
+.hx-header nav a:hover{text-decoration:none;background:var(--surface-sunken);color:var(--text-primary)}
+.hx-header nav a[aria-current="page"]{font-weight:700;background:var(--accent-soft)}
+.hx-header__tools{display:flex;align-items:center;gap:12px}
+.hx-lang{background:none;border:1px solid var(--border-strong);border-radius:var(--radius-pill);padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text-primary);font-family:var(--font-arabic)}
+.hx-footer{background:var(--surface-sunken);border-top:1px solid var(--border-subtle);padding:56px 48px 28px;display:grid;gap:40px}
+.hx-footer__cols{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:40px}
+.hx-footer__col{display:grid;gap:10px;align-content:start}
+.hx-footer__col h4{font-size:14px;font-weight:700;margin-bottom:4px}
+.hx-footer__col a{font-size:14px;color:var(--text-body)}
+.hx-footer__logo{background:var(--surface-white);border-radius:var(--radius-card);padding:16px;width:fit-content}
+.hx-footer__bottom{display:flex;justify-content:space-between;padding-top:20px;border-top:1px solid var(--border-subtle);font-size:13px;color:var(--text-secondary)}
+
+/* ---------- Mobile app primitives (derived from the web components, 4-col mobile grid) ---------- */
+.hx-app-bar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--surface-white);border-bottom:1px solid var(--border-subtle)}
+.hx-tab-bar{display:grid;grid-template-columns:repeat(4,1fr);height:64px;background:var(--surface-white);border-top:1px solid var(--border-subtle)}
+.hx-tab-bar a{display:grid;place-items:center;align-content:center;gap:4px;font-size:11px;font-weight:600;color:var(--text-secondary)}
+.hx-tab-bar a::before{content:"";width:20px;height:17px;clip-path:var(--hex-clip);background:var(--neutral-200)}
+.hx-tab-bar a[aria-current="page"]{color:var(--text-primary)}
+.hx-tab-bar a[aria-current="page"]::before{background:var(--brand-amber)}
+.hx-tab-bar a:hover{text-decoration:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:760px){
+  .hx-hero,.hx-cta{grid-template-columns:1fr;padding:32px 24px;gap:28px}
+  .hx-hero h1{font-size:32px}
+  .hx-footer{padding:40px 24px 24px}
+  .hx-footer__cols{grid-template-columns:1fr 1fr}
+  .hx-header{padding:0 16px;gap:12px}
+  .hx-header nav{display:none}
+  .hx-benefits--2{grid-template-columns:1fr}
+}
