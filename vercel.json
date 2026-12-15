@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/design/mobile-app.html", "permanent": false }
+  ]
+}
