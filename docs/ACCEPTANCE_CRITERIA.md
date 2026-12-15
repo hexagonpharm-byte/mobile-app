@@ -121,7 +121,7 @@ Business rules not yet decided are marked **per SPEC**. These are payment, shipp
 | AC-O-11 | Prices are taken from the server at checkout. If a price changed since the product was added, the user sees the new total before confirming | Must | Unit test |
 | AC-O-12 | Every confirmed order reaches Hexagon Pharm, with all items, quantities, totals and the customer's details, wherever Q8 decides (website shop orders or the new admin page). Staff can see new orders within 1 minute | Must | Manual (end-to-end) |
 | AC-O-13 | Customer details are sent only over HTTPS, are never written to logs, and are kept only for order handling (privacy policy) | Must | Review |
-| AC-O-14 | **Given** an order is accepted by the server, **then** within 1 minute the company WhatsApp number receives one message containing: order number, date and time, customer name, mobile, governorate/city, address, notes, each item (quantity × name and size = line total), products total, shipping 80 EGP, total, and payment method | Must | Manual (end-to-end) |
+| AC-O-14 | **Given** an order is accepted by the server, **then** within 1 minute the company WhatsApp number (01064103537) receives one message containing: order number, date and time, customer name, mobile, governorate/city, address, notes, each item (quantity × name and size = line total), products total, shipping 80 EGP, total, and payment method | Must | Manual (end-to-end) |
 | AC-O-15 | The WhatsApp message is sent by the **server**, never by the app, so it cannot be edited or skipped by the customer. The WhatsApp access token lives only in server secrets (never in the app or in git) | Must | Review |
 | AC-O-16 | If WhatsApp sending fails, the order is still saved and confirmed to the customer. The server retries, and failures show on the admin page so no order is missed | Must | Unit test + Manual |
 
@@ -287,7 +287,7 @@ adb logcat -d | Select-String "E/flutter|Unhandled Exception|RenderFlex overflow
 | Q1 | ~~Catalog or ordering?~~ **Answered 2026-12-16:** ordering with a cart, total and confirmation (section 4.6) | AC-F-19, AC-O |
 | Q8 | Where do app orders arrive: in the existing website shop (same orders list as the website), or in a new order system with its own admin page? | AC-O-12, backend scope |
 | Q9 | ~~Payment and shipping?~~ **Answered 2026-12-16:** cash on delivery, Vodafone Cash, InstaPay; flat 80 EGP shipping. Still open: must the customer send a transfer reference or screenshot? | AC-O-8, AC-O-8b |
-| Q11 | WhatsApp number for order alerts: "010 641 3537" has 10 digits. Is it 01064103537 (the website number)? Which sending method (see `docs/DECISIONS.md`)? | AC-O-14 |
+| Q11 | ~~WhatsApp number?~~ **Answered 2026-12-16: 01064103537** (also for Vodafone Cash and InstaPay). Still open: which sending method (see `docs/DECISIONS.md`) | AC-O-14 |
 | Q10 | Do customers need an account, or do they order as guests? Do they see their past orders and order status? | AC-O, AC-S-7 |
 | Q2 | Is there a login, and who logs in (customers, pharmacies, sales reps)? | AC-F-1, AC-S-7, AC-R-5 |
 | Q3 | When a product has no dosage, pack size or warning in the API: hide the section, or show "See the pack leaflet"? | AC-F-18 |

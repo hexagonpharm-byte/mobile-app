@@ -62,7 +62,7 @@ Status for each: ANSWERED, ASK COMPANY, or N/A.
   - InstaPay to the same number.
 
   Transfers are checked by staff before shipping, so there is no in-app card payment. Still open: whether the customer must send a transfer reference or screenshot, and how long an unpaid transfer order stays open.
-- 2026-12-16: **WhatsApp alert for every order.** As soon as an order is confirmed in the app, the company gets a WhatsApp message with the full order. The user gave the WhatsApp number as "010 641 3537". That is 10 digits, and an Egyptian mobile number has 11. The website's number is 01064103537, so this needs confirming before use. The sending method is still open:
+- 2026-12-16: **WhatsApp alert for every order.** As soon as an order is confirmed in the app, the company gets a WhatsApp message with the full order. **Company WhatsApp number: 01064103537** (confirmed by the user 2026-12-16). The same number receives Vodafone Cash and InstaPay transfers. The sending method is still open:
   - WhatsApp Business Platform (Meta Cloud API) from the server, automatic;
   - a WhatsApp gateway service;
   - or opening WhatsApp on the customer's phone with the message filled in, which is not automatic.

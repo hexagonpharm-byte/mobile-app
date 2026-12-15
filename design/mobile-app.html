@@ -229,7 +229,7 @@ body:not(.show-gaps) .gap{display:none}
     <div class="hx-section-header">
       <span class="hx-eyebrow"><span class="hx-hex"></span>WhatsApp order alert</span>
       <h2>The message Hexagon Pharm receives for each order</h2>
-      <p>Sent by the server as soon as an order is confirmed (AC-O-14). Confirm an order in phone 8 to see it filled in. The order number format is decided with the order system.</p>
+      <p>Sent by the server to WhatsApp <b>01064103537</b> as soon as an order is confirmed (AC-O-14). Confirm an order in phone 8 to see it filled in. The order number format is decided with the order system.</p>
     </div>
     <pre id="wa-msg" dir="rtl" lang="ar" style="white-space:pre-wrap;font-family:var(--font-arabic);font-size:15px;line-height:1.7;max-width:420px;margin:0;padding:16px 18px;background:#DCF8C6;border-radius:14px 14px 4px 14px;color:#111;box-shadow:var(--shadow-1)">لم يتم تأكيد أي طلب بعد.</pre>
   </div>
@@ -416,7 +416,7 @@ const UI = {
     delivery:'Delivery details', fName:'Full name', fPhone:'Mobile number', fCity:'Governorate / city', fAddress:'Full address', fNotes:'Notes (optional)',
     payment:'Payment', summary:'Order summary', confirm:'Confirm order', required:'Required', badPhone:'Enter an Egyptian mobile number: 11 digits starting with 01',
     orderReceived:'Order received', orderText:ph => `We will call you on <bdi dir="ltr">${ph}</bdi> to confirm your order and delivery.`, backHome:'Back to home',
-    gapShip:'shipping fee and delivery areas', choosePay:'Choose a payment method', payCod:'Cash on delivery', payCodSub:'Pay the courier when the order arrives', payVf:'Vodafone Cash', payIp:'InstaPay', payTransferSub:'Transfer to the company number', transferNote:(m, total) => `After you confirm, transfer ${total} by ${m} to the company number. We will call you to confirm your order.`, gapPayNo:'the transfer number: the number given has 10 digits; an Egyptian mobile has 11. Confirm it before launch', gapOrderNo:'order number format — decided with the order system',
+    gapShip:'shipping fee and delivery areas', choosePay:'Choose a payment method', payCod:'Cash on delivery', payCodSub:'Pay the courier when the order arrives', payVf:'Vodafone Cash', payIp:'InstaPay', payTransferSub:'Transfer to 01064103537', transferNote:(m, total) => `After you confirm, transfer ${total} by ${m} to <bdi dir="ltr"><b>${COMPANY_NO}</b></bdi>. We will call you to confirm your order.`, gapOrderNo:'order number format — decided with the order system',
     home:'Home', products:'Products', contact:'Contact', back:'‹ Back', share:'Share', otherLang:'عربي', otherLangCode:'ar',
     search:'Search products', searchLong:'Search by name or use', all:'All', featured:'Featured', allProducts:'All products →',
     families:'Product families', count:n => `${n} product${n === 1 ? '' : 's'}`, available:n => `${n} available`,
@@ -438,7 +438,7 @@ const UI = {
     delivery:'بيانات التوصيل', fName:'الاسم بالكامل', fPhone:'رقم الموبايل', fCity:'المحافظة / المدينة', fAddress:'العنوان بالتفصيل', fNotes:'ملاحظات (اختياري)',
     payment:'طريقة الدفع', summary:'ملخص الطلب', confirm:'تأكيد الطلب', required:'مطلوب', badPhone:'اكتب رقم موبايل مصري: 11 رقم يبدأ بـ 01',
     orderReceived:'تم استلام طلبك', orderText:ph => `سنتصل بك على <bdi dir="ltr">${ph}</bdi> لتأكيد الطلب وموعد التوصيل.`, backHome:'العودة للرئيسية',
-    gapShip:'مصاريف الشحن والمناطق اللي بتوصلوا لها', choosePay:'اختر طريقة الدفع', payCod:'الدفع عند الاستلام', payCodSub:'ادفع للمندوب عند وصول الطلب', payVf:'فودافون كاش', payIp:'إنستا باي', payTransferSub:'تحويل على رقم الشركة', transferNote:(m, total) => `بعد التأكيد، حوّل ${total} عن طريق ${m} على رقم الشركة، وسنتصل بك لتأكيد الطلب.`, gapPayNo:'رقم التحويل: الرقم اللي اتبعت 10 أرقام والموبايل المصري 11. لازم يتأكد قبل الإطلاق', gapOrderNo:'شكل رقم الطلب — بيتحدد مع نظام الطلبات',
+    gapShip:'مصاريف الشحن والمناطق اللي بتوصلوا لها', choosePay:'اختر طريقة الدفع', payCod:'الدفع عند الاستلام', payCodSub:'ادفع للمندوب عند وصول الطلب', payVf:'فودافون كاش', payIp:'إنستا باي', payTransferSub:'تحويل على 01064103537', transferNote:(m, total) => `بعد التأكيد، حوّل ${total} عن طريق ${m} على الرقم <bdi dir="ltr"><b>${COMPANY_NO}</b></bdi>، وسنتصل بك لتأكيد الطلب.`, gapOrderNo:'شكل رقم الطلب — بيتحدد مع نظام الطلبات',
     home:'الرئيسية', products:'المنتجات', contact:'تواصل معنا', back:'› رجوع', share:'مشاركة', otherLang:'EN', otherLangCode:'en',
     search:'ابحث عن منتج', searchLong:'ابحث بالاسم أو الاستخدام', all:'الكل', featured:'منتجات مميزة', allProducts:'كل المنتجات ←',
     families:'عائلات المنتجات', count:n => n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : `${n} منتجات`, available:n => `${n} منتج متوفر`,
@@ -595,6 +595,7 @@ function cartLines() {
   });
 }
 const cartTotal = () => cartLines().reduce((a, l) => a + l.total, 0);
+const COMPANY_NO = '01064103537';   // WhatsApp, Vodafone Cash and InstaPay, confirmed 2026-12-16
 const SHIPPING = 80;   // flat rate to every governorate, decided 2026-12-16
 const orderTotal = () => cartTotal() + SHIPPING;
 function sumBlock(t) {
@@ -633,7 +634,7 @@ function checkoutScreen(state) {
           ${[['cod', t.payCod, t.payCodSub], ['vodafone', t.payVf, t.payTransferSub], ['instapay', t.payIp, t.payTransferSub]].map(([k, l, sub]) =>
             `<label class="${f.pay === k ? 'on' : ''}"><input type="radio" name="pay-${state.uid}" data-pay="${k}" ${f.pay === k ? 'checked' : ''}><span>${l}<small>${sub}</small></span></label>`).join('')}
           ${err.pay ? `<span class="err" style="color:var(--danger);font-size:12px;font-weight:600">${err.pay}</span>` : ''}</div>
-          ${['vodafone', 'instapay'].includes(f.pay) ? `<div class="pay-note">${t.transferNote(f.pay === 'vodafone' ? t.payVf : t.payIp, egp(orderTotal()))}</div>${gap(t.gapPayNo)}` : ''}</div></section>
+          ${['vodafone', 'instapay'].includes(f.pay) ? `<div class="pay-note">${t.transferNote(f.pay === 'vodafone' ? t.payVf : t.payIp, egp(orderTotal()))}</div>` : ''}</div></section>
       <section class="card"><div class="card__head"><span class="hx-hex hx-hex--md"></span><h3>${t.summary}</h3></div>
         ${cartLines().map(l => `<div class="hx-panel__row"><div><span class="hx-panel__name">${esc(l.p.name)}</span><span class="hx-panel__role">${l.qty} × ${egp(l.size.price)}</span></div><span class="hx-panel__amount">${egp(l.total)}</span></div>`).join('')}
         ${sumBlock(t)}</section>
