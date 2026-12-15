@@ -119,7 +119,7 @@ Business rules not yet decided are marked **per SPEC**. These are payment, shipp
 | AC-O-9 | **Given** a valid form, **when** the user taps "Confirm order", **then** the order is sent once, the button cannot be tapped again while sending, and a confirmation screen shows the order number and total. The cart is emptied only after the server accepts the order | Must | Widget test + Manual |
 | AC-O-10 | **Given** no internet or a server error while confirming, **then** the cart and form are kept and a friendly message offers "Try again". No duplicate order is created when retrying (the request carries an idempotency key) | Must | Unit test + Manual |
 | AC-O-11 | Prices are taken from the server at checkout. If a price changed since the product was added, the user sees the new total before confirming | Must | Unit test |
-| AC-O-12 | Every confirmed order reaches Hexagon Pharm, with all items, quantities, totals and the customer's details, wherever Q8 decides (website shop orders or the new admin page). Staff can see new orders within 1 minute | Must | Manual (end-to-end) |
+| AC-O-12 | Every confirmed order reaches Hexagon Pharm, with all items, quantities, totals and the customer's details, on the new admin page (Q8) and in the WhatsApp message (AC-O-14). Staff can see new orders on the admin page within 1 minute | Must | Manual (end-to-end) |
 | AC-O-13 | Customer details are sent only over HTTPS, are never written to logs, and are kept only for order handling (privacy policy) | Must | Review |
 | AC-O-14 | **Given** an order is accepted by the server, **then** within 1 minute the company WhatsApp number (01064103537) receives one message containing: order number, date and time, customer name, mobile, governorate/city, address, notes, each item (quantity × name and size = line total), products total, shipping 80 EGP, total, and payment method | Must | Manual (end-to-end) |
 | AC-O-15 | The WhatsApp message is sent by the **server**, never by the app, so it cannot be edited or skipped by the customer. The WhatsApp access token lives only in server secrets (never in the app or in git) | Must | Review |
@@ -285,7 +285,7 @@ adb logcat -d | Select-String "E/flutter|Unhandled Exception|RenderFlex overflow
 | # | Question | Affects |
 |---|---|---|
 | Q1 | ~~Catalog or ordering?~~ **Answered 2026-12-16:** ordering with a cart, total and confirmation (section 4.6) | AC-F-19, AC-O |
-| Q8 | Where do app orders arrive: in the existing website shop (same orders list as the website), or in a new order system with its own admin page? | AC-O-12, backend scope |
+| Q8 | ~~Where do app orders arrive?~~ **Answered 2026-12-16:** a new order system (ASP.NET Core + SQL Server) with its own admin page, plus the WhatsApp message. Still open: admin page logins and order statuses | AC-O-12, backend scope |
 | Q9 | ~~Payment and shipping?~~ **Answered 2026-12-16:** cash on delivery, Vodafone Cash, InstaPay; flat 80 EGP shipping. Still open: must the customer send a transfer reference or screenshot? | AC-O-8, AC-O-8b |
 | Q11 | ~~WhatsApp number?~~ **Answered 2026-12-16: 01064103537** (also for Vodafone Cash and InstaPay). Still open: which sending method (see `docs/DECISIONS.md`) | AC-O-14 |
 | Q10 | Do customers need an account, or do they order as guests? Do they see their past orders and order status? | AC-O, AC-S-7 |

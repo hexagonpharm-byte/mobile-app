@@ -5,10 +5,10 @@ Status for each: ANSWERED, ASK COMPANY, or N/A.
 
 | # | Question | Recommended default | Answer | Status |
 |---|---|---|---|---|
-| 1 | Has the company confirmed we may use Claude Code (AI) on this project? | Must be YES to continue | | |
-| 2 | App name and package id (e.g. `com.company.appname`) | — | | |
-| 3 | Is the company API documentation in `docs/api/`? | Must be YES before Phase 2 | | |
-| 4 | Spec says "ASP.NET Core MVC". API only, or API + web pages (e.g. admin panel)? | API only (controllers, which use the MVC pattern) | | |
+| 1 | Has the company confirmed we may use Claude Code (AI) on this project? | Must be YES to continue | YES, approved (user, 2026-12-16) | Answered |
+| 2 | App name and package id (e.g. `com.company.appname`) | — | Name "Hexagon Pharm", package id `com.hexagonpharm.app` (user, 2026-12-16). The package id cannot change after publishing | Answered |
+| 3 | Is the company API documentation in `docs/api/`? | Must be YES before Phase 2 | An existing document exists (user, 2026-12-16). Not yet in `docs/api/`: the folder has only its README | Waiting for files |
+| 4 | Spec says "ASP.NET Core MVC". API only, or API + web pages (e.g. admin panel)? | API only (controllers, which use the MVC pattern) | API + an admin page where staff see and update app orders (user chose this 2026-12-16 with "Option 1"; see Notes) | Answered |
 | 5 | Who will use the app? Public users / company employees only / small pilot | — | | |
 | 6 | How will the app be distributed? Google Play (org account) / managed Google Play private app / direct APK | Follows #5 | | |
 | 7 | Where will the API run in production, and who sets up HTTPS? | Company IT server or cloud, HTTPS required | | |
@@ -51,10 +51,11 @@ Status for each: ANSWERED, ASK COMPANY, or N/A.
   The order then reaches the company, which confirms it with the customer and ships it. This answers acceptance Q1 and adds ordering to the scope.
 
   Still open:
-  - Where orders arrive: the existing website shop, or a new ASP.NET order system with an admin page.
   - Payment methods.
   - Whether customers need an account.
   - Order statuses.
+- 2026-12-16: **App orders go to a new order system (user chose "Option 1").** Orders are saved by the ASP.NET Core API in SQL Server. Staff see them on a new admin page, and each order also triggers the WhatsApp message. The app's orders are separate from the website (WooCommerce) shop orders, so prices are kept in the app's system too. The admin page's look, its logins and the order statuses are still to be specified in SPEC.
+- 2026-12-16: **Backend changed to Supabase.** The user chose to use the Supabase project "hexagonpharm app" (`nouztavlcccjrtxgfnco`) as the app's server, instead of ASP.NET Core + SQL Server. This replaces the 2026-12-15 decision. It also changes how "Option 1" (orders) is built: orders are stored in Supabase, the admin page reads them from there, and a Supabase Edge Function sends the WhatsApp message. Next: rewrite Phases 3–7 of `docs/BUILD_GUIDE.md` for Supabase, and check the existing API document (#3) against this choice.
 - 2026-12-16: **Shipping is a flat 80 EGP to every governorate.** Order total = products total + 80.
 - 2026-12-16: **Payment methods:**
   - cash on delivery;

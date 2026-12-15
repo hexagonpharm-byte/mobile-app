@@ -28,9 +28,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Never invent API endpoints, fields, or business rules. The source of truth is the company's API documentation in `docs/api/` and the summary in `docs/SPEC.md`. If something is missing or unclear, add it to "Open questions" in `docs/SPEC.md` and ask.
 - Anything unknown about the company setup is answered in `docs/DECISIONS.md`. If a needed answer is blank, ask; do not assume.
 
-## Stack (fixed by the company; do not change)
-- Backend: C#, ASP.NET Core 10 (controller-based API), Entity Framework Core 10, Code First migrations, Microsoft SQL Server.
-- Architecture: N-Tier (Api -> Business -> DataAccess). Layer rules are in `.claude/rules/backend.md`.
+## Stack
+- **Backend: Supabase** (project "hexagonpharm app", see Connected services). The user, who runs Hexagon Pharm, chose this on 2026-12-16 in place of the kit's ASP.NET Core + SQL Server. Supabase provides Postgres, the auto-generated API, auth, storage for photos, and Edge Functions (for example the WhatsApp order message).
+- The kit's ASP.NET material (N-Tier layers, `.claude/rules/backend.md`, `dotnet` commands, Phases 3–7 of `docs/BUILD_GUIDE.md`) is **out of date** until the build guide is rewritten for Supabase. Don't follow it for the backend.
 - Mobile: Flutter (Dart), Android only. Rules are in `.claude/rules/mobile.md`.
 - Order: backend API first (matching the API documentation), then the Flutter app.
 - Dev machine: Windows.
@@ -45,7 +45,7 @@ hexagon-design-system/   brand design system (see "Design system" below)
 `backend/` and `mobile/` do not exist yet; they are created in Phases 3 and 8. `claude-code-build-kit.zip` and `Build-Kit-Preview.html` are the original kit and a read-only preview of it; the kit is already unpacked here.
 
 ## Commands
-Backend (run from `backend/`):
+Backend (ASP.NET, out of date since the 2026-12-16 switch to Supabase; kept until the build guide is rewritten):
 - Build: `dotnet build`
 - Tests: `dotnet test`
 - Run API: `dotnet run --project src/AppName.Api`
@@ -91,7 +91,7 @@ A phase is not done until its build, analyze, and test commands pass.
   - Organization "hexagonpharm".
   - Empty when linked.
   - Reach it through the Supabase MCP tools with this project ID. Never touch the other project in the org, "pola hexagonpharm" (`ozkgbtpuejtwgeearjby`), which belongs to a different project.
-- **Decided 2026-12-15 by the user: the stack stays exactly as the kit plans (SQL Server + ASP.NET Core).** This Supabase project is **not** part of the app's architecture. Don't create tables in it or wire it into the backend or app unless the user asks again.
+- **Decided 2026-12-16 by the user: this Supabase project IS the app's backend** (replacing SQL Server + ASP.NET Core, which the user chose on 2026-12-15). Schema changes go through migrations, and each one is shown to the user before it is applied.
 - **Keys:** never put the Supabase service-role key or the DB password in files or chat.
 
 ## Design system (`hexagon-design-system/`)
