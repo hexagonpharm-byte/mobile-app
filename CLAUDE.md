@@ -24,6 +24,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Work in small steps. Build and check after each step, not only at the end.
 - End of every phase = a GATE: run the phase's checks, show evidence, explain what was built, list what they should check themselves, update `docs/PROGRESS.md`, propose a git commit, then STOP and wait for "approved".
 - Never skip a phase or start the next one without their approval.
+- "Done" for the app means `docs/ACCEPTANCE_CRITERIA.md` passes. Its section 2 defines "runs without any errors" (E1–E9). Check the relevant criteria at every phase GATE.
 - Never invent API endpoints, fields, or business rules. The source of truth is the company's API documentation in `docs/api/` and the summary in `docs/SPEC.md`. If something is missing or unclear, add it to "Open questions" in `docs/SPEC.md` and ask.
 - Anything unknown about the company setup is answered in `docs/DECISIONS.md`. If a needed answer is blank, ask; do not assume.
 

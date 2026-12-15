@@ -205,7 +205,7 @@ Order: login first, then features in the order the user chooses.
 5. User runs it on the emulator, then on the real phone. Give him a 3–6 step test script for this feature.
 6. Commit: `phase 9: <feature>`.
 
-**Done when**: every screen in SPEC is built and tested on the real phone.
+**Done when**: every screen in SPEC is built and tested on the real phone, and each feature meets its criteria in `docs/ACCEPTANCE_CRITERIA.md` (sections 3–9), including the emulator run of its section 12 procedure.
 
 **GATE** after login, and after every 2–3 features, with the `reviewer` subagent.
 
@@ -219,7 +219,7 @@ Order: login first, then features in the order the user chooses.
 
 **User does**: runs the script on the real phone (same Wi-Fi as the PC, API running with `--urls http://0.0.0.0:<port>` and a firewall rule) and reports failures with screenshots.
 
-**Done when**: every step passes.
+**Done when**: every step passes, and the full error-free run procedure in `docs/ACCEPTANCE_CRITERIA.md` section 12 passes on the real phone in English and Arabic (log check finds zero crash and exception lines).
 
 **GATE** (commit: `phase 10: end-to-end tested`).
 
@@ -261,7 +261,7 @@ Order: login first, then features in the order the user chooses.
    - Employees only → private app through managed Google Play (company admin publishes it).
    - Small pilot → share the APK directly (no automatic updates).
 
-**Done when**: the release build installs on the real phone and works against the production HTTPS API.
+**Done when**: the release build installs on the real phone and works against the production HTTPS API, and the release exit criteria in `docs/ACCEPTANCE_CRITERIA.md` section 13 are met and signed off.
 
 **Final GATE**: write `docs/HANDOFF.md` (what exists, how to run, how to update, who owns what), commit `phase 12: release`.
 

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hexagon Pharm app — screen design</title>
+<link rel="stylesheet" href="../hexagon-design-system/styles.css">
+<link rel="stylesheet" href="../hexagon-design-system/components.css">
+<style>
+/* ---------- Page chrome (not part of the app) ---------- */
+.pg-head{padding:48px 0 24px}
+.pg-head .hx-container{display:grid;gap:14px}
+.pg-head h1{font-size:40px;font-weight:800;letter-spacing:var(--ls-display)}
+.pg-head p{max-width:760px}
+.pg-tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px}
+.pg-tools label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-weight:600;color:var(--text-primary)}
+.pg-phones{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;padding:24px 0 64px}
+.pg-phone-wrap{display:grid;gap:12px;justify-items:center}
+.pg-caption{font-size:13px;font-weight:600;color:var(--text-secondary)}
+.pg-section{padding:56px 0;border-top:1px solid var(--border-subtle)}
+.pg-section .hx-container{display:grid;gap:20px}
+.pg-table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface-white);border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden}
+.pg-table th,.pg-table td{padding:10px 12px;border-bottom:1px solid var(--border-subtle);text-align:left;vertical-align:top}
+.pg-table th{background:var(--surface-sunken);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-secondary)}
+.ok{color:var(--success);font-weight:600}.miss{color:var(--warning);font-weight:600}
+
+/* ---------- Phone frame ---------- */
+.phone{width:375px;height:780px;border-radius:46px;border:11px solid var(--brand-charcoal);background:var(--surface-page);overflow:hidden;
+  display:grid;grid-template-rows:28px 1fr auto;box-shadow:var(--shadow-3);position:relative}
+.phone__status{display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600;color:var(--text-primary);background:var(--surface-white)}
+.phone__screen{overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none}
+.phone__screen::-webkit-scrollbar{display:none}
+.phone.is-dark .phone__status{background:var(--jaguar-black);color:var(--neutral-25)}
+
+/* ---------- App: shared ---------- */
+.app-bar{position:sticky;top:0;z-index:5;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;
+  background:var(--surface-white);border-bottom:1px solid var(--border-subtle)}
+.app-bar__title{font-family:var(--font-heading);font-weight:800;font-size:18px;color:var(--text-heading)}
+.app-bar__back{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:15px;color:var(--text-primary);background:none;border:0;cursor:pointer;padding:8px 4px;font-family:inherit}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:var(--radius-pill);border:1px solid var(--border-subtle);background:var(--surface-white);cursor:pointer;color:var(--text-primary)}
+.icon-btn svg{width:18px;height:18px}
+.scr{padding:16px;display:grid;gap:20px;align-content:start;grid-auto-rows:max-content}
+.sec-title{display:flex;justify-content:space-between;align-items:baseline}
+.sec-title h2{font-size:20px;font-weight:800}
+.sec-title a{font-size:13px;font-weight:600;cursor:pointer}
+.tab-bar{display:grid;grid-template-columns:repeat(4,1fr);height:68px;padding-bottom:6px;background:var(--surface-white);border-top:1px solid var(--border-subtle)}
+.tab-bar button{display:grid;place-items:center;align-content:center;gap:5px;font-size:11px;font-weight:600;color:var(--text-secondary);background:none;border:0;cursor:pointer;font-family:inherit}
+.tab-bar button::before{content:"";width:22px;height:19px;clip-path:var(--hex-clip);background:var(--neutral-200);transition:background var(--dur-fast)}
+.tab-bar button[aria-current="page"]{color:var(--text-primary)}
+.tab-bar button[aria-current="page"]::before{background:var(--brand-amber)}
+
+/* Search + chips */
+.search{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:var(--radius-control);border:1px solid var(--border-strong);background:var(--surface-white)}
+.search input{border:0;outline:0;flex:1;font:inherit;font-size:15px;background:none;color:var(--text-primary);min-width:0}
+.search:focus-within{border-color:var(--brand-amber);box-shadow:var(--focus-ring)}
+.search svg{width:18px;height:18px;color:var(--text-secondary);flex-shrink:0}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:8px 14px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--surface-white);font-size:13px;font-weight:600;color:var(--text-primary);cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--brand-charcoal);border-color:var(--brand-charcoal);color:var(--neutral-25)}
+
+/* Product tile (2-col grid) */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;text-align:start;padding:0;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden;cursor:pointer;
+  box-shadow:var(--shadow-1);transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out);font-family:inherit;color:inherit}
+.tile:hover{box-shadow:var(--shadow-3);transform:translateY(-2px)}
+.tile:active{transform:scale(.98)}
+.tile__img{aspect-ratio:1/1;background:var(--surface-warm);display:grid;place-items:center;position:relative}
+.tile__img img{width:80%;height:80%;object-fit:contain}
+.tile__img .hx-badge{position:absolute;top:8px;inset-inline-start:8px;font-size:11px;padding:3px 8px}
+.tile__body{padding:10px 12px 12px;display:grid;gap:3px;flex:1}
+.tile__fam{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-accent)}
+.tile__name{font-family:var(--font-heading);font-weight:700;font-size:14px;line-height:1.3;color:var(--text-heading)}
+.tile__pack{font-size:12px;color:var(--text-secondary)}
+.tile__price{margin-top:auto;padding-top:6px;font-family:var(--font-heading);font-weight:800;font-size:16px;color:var(--text-primary)}
+.tile__price small{font-family:var(--font-body);font-size:11px;font-weight:600;color:var(--text-secondary)}
+
+/* Horizontal featured rail */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:156px;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+
+/* Home hero */
+.home-hero{position:relative;overflow:hidden;border-radius:var(--radius-lg);background:var(--surface-inverse);padding:22px 20px;display:grid;gap:10px}
+.home-hero::after{content:"";position:absolute;inset-inline-end:-50px;top:-36px;width:190px;height:165px;clip-path:var(--hex-clip);background:var(--surface-inverse-2);opacity:.6}
+.home-hero>*{position:relative;z-index:1}
+.home-hero h1{font-size:25px;font-weight:800;line-height:1.15;color:var(--neutral-25)}
+.home-hero p{font-size:14px;color:var(--neutral-200)}
+.home-hero .hx-eyebrow{color:var(--brand-amber)}
+.fam-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fam{display:grid;gap:8px;justify-items:start;padding:12px;border-radius:var(--radius-card);background:var(--fam-soft,var(--family-nanobee-soft));border:0;cursor:pointer;text-align:start;font-family:inherit}
+.fam span.h{width:22px;height:19px;clip-path:var(--hex-clip);background:var(--fam,var(--brand-amber))}
+.fam b{font-family:var(--font-heading);font-size:13px;line-height:1.2;color:var(--text-heading)}
+.fam small{font-size:11px;color:var(--text-secondary)}
+.soon{display:flex;gap:14px;align-items:center;padding:16px;border-radius:var(--radius-card);background:var(--surface-highlight)}
+.soon b{font-family:var(--font-heading);font-size:15px;color:var(--text-heading)}
+.soon p{font-size:13px}
+
+/* Product detail */
+.pd-hero{position:relative;display:grid;place-items:center;height:290px;background:var(--surface-warm);overflow:hidden}
+.pd-hero::before{content:"";position:absolute;width:250px;height:217px;clip-path:var(--hex-clip);background:var(--amber-100)}
+.pd-hero img{position:relative;max-height:240px;max-width:78%;object-fit:contain}
+.pd-head{display:grid;gap:8px}
+.pd-head h1{font-size:24px;font-weight:800;line-height:1.2}
+.pd-ar{font-family:var(--font-arabic);font-size:15px;color:var(--text-secondary)}
+.pd-meta{font-size:13px;color:var(--text-secondary)}
+.price-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:var(--radius-card);background:var(--surface-white);border:1px solid var(--border-subtle)}
+.price-card__label{font-size:12px;font-weight:600;color:var(--text-secondary)}
+.price-card__value{font-family:var(--font-heading);font-weight:800;font-size:28px;color:var(--text-heading);line-height:1.1}
+.price-card__value small{font-size:14px;font-weight:700;color:var(--text-secondary);margin-inline:4px}
+.sizes{display:flex;gap:8px}
+.size{padding:8px 12px;border-radius:var(--radius-control);border:1px solid var(--border-strong);background:var(--surface-white);font:600 13px var(--font-body);cursor:pointer;color:var(--text-primary)}
+.size[aria-pressed="true"]{border:2px solid var(--brand-amber);background:var(--amber-50);padding:7px 11px}
+.jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:56px;z-index:4;margin:0 -16px;padding:10px 16px;background:var(--surface-page);border-bottom:1px solid var(--border-subtle)}
+.jump::-webkit-scrollbar{display:none}
+.card{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden}
+.card__head{padding:14px 16px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:10px}
+.card__head h3{font-size:16px;font-weight:700}
+.card__body{padding:14px 16px;display:grid;gap:10px;font-size:14px}
+.card .hx-panel__row{padding:12px 16px}
+.dose{display:flex;gap:14px;align-items:flex-start}
+.dose__hex{flex-shrink:0;width:44px;height:38px;clip-path:var(--hex-clip);background:var(--amber-100);display:grid;place-items:center;font:800 15px var(--font-heading);color:var(--amber-800)}
+.dose p{font-size:15px;color:var(--text-primary);font-weight:500;line-height:1.5}
+.warn{border-radius:var(--radius-card);background:var(--warning-soft);padding:14px 16px;display:grid;gap:8px}
+.warn h3{font-size:15px;font-weight:700;color:var(--amber-800)}
+.warn ul{margin:0;padding-inline-start:18px;font-size:13px;color:var(--neutral-700);display:grid;gap:4px}
+.buy-bar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface-white);border-top:1px solid var(--border-subtle)}
+.buy-bar__price{font-family:var(--font-heading);font-weight:800;font-size:20px;color:var(--text-heading)}
+.buy-bar__price small{display:block;font-family:var(--font-body);font-size:11px;font-weight:600;color:var(--text-secondary)}
+.gap{border:1.5px dashed var(--amber-400);background:var(--amber-50);border-radius:var(--radius-control);padding:10px 12px;font-size:12px;font-weight:600;color:var(--amber-800)}
+body:not(.show-gaps) .gap{display:none}
+.missing-img{display:grid;place-items:center;gap:6px;text-align:center;font-size:11px;font-weight:600;color:var(--text-secondary)}
+.missing-img span{width:56px;height:48px;clip-path:var(--hex-clip);background:var(--neutral-100)}
+
+/* Right-to-left (Arabic): one font for everything, no letter-spacing or capitals (they break Arabic letter joining) */
+.phone[dir="rtl"]{--font-heading:var(--font-arabic);--font-body:var(--font-arabic);font-family:var(--font-arabic)}
+.phone[dir="rtl"] *{letter-spacing:0!important;text-transform:none!important}
+.phone[dir="rtl"] .hx-eyebrow[lang="en"]{font-family:"Inter",sans-serif;letter-spacing:.08em!important;text-transform:uppercase!important}
+.phone[dir="rtl"] .home-hero h1,.phone[dir="rtl"] .pd-head h1{line-height:1.35}
+.phone[dir="rtl"] .pd-ar{font-family:"Inter",sans-serif}
+.phone[dir="rtl"] .dose__hex{font-family:var(--font-heading)}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius-pill);overflow:hidden}
+.seg button{border:0;background:var(--surface-white);padding:8px 16px;font:600 14px var(--font-body);cursor:pointer;color:var(--text-primary)}
+.seg button[lang="ar"]{font-family:var(--font-arabic)}
+.seg button[aria-pressed="true"]{background:var(--brand-charcoal);color:var(--neutral-25)}
+
+/* Cart, checkout, confirmation */
+.tab-bar button{position:relative}
+.tab-count{position:absolute;top:7px;inset-inline-start:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--brand-charcoal);color:var(--neutral-25);font-size:10px;font-weight:700;display:grid;place-items:center;line-height:1}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--border-strong);border-radius:var(--radius-control);overflow:hidden;background:var(--surface-white)}
+.qty button{width:36px;height:36px;border:0;background:none;font:700 18px var(--font-body);cursor:pointer;color:var(--text-primary)}
+.qty button:disabled{color:var(--neutral-300);cursor:default}
+.qty span{min-width:28px;text-align:center;font-weight:700;font-size:14px}
+.line{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--border-subtle)}
+.line:first-child{border-top:0}
+.line__img{width:64px;height:64px;border-radius:10px;background:var(--surface-warm);display:grid;place-items:center;overflow:hidden}
+.line__img img{width:90%;height:90%;object-fit:contain}
+.line__name{font-family:var(--font-heading);font-weight:700;font-size:14px;color:var(--text-heading);line-height:1.3}
+.line__meta{font-size:12px;color:var(--text-secondary)}
+.line__foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.line__price{font-family:var(--font-heading);font-weight:800;font-size:15px;color:var(--text-heading)}
+.link-btn{background:none;border:0;color:var(--text-secondary);font:600 12px var(--font-body);cursor:pointer;text-decoration:underline;padding:4px 0}
+.sum{display:grid;gap:8px;padding:14px 16px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .total{font-family:var(--font-heading);font-weight:800;font-size:18px;color:var(--text-heading);border-top:1px solid var(--border-subtle);padding-top:10px}
+.form{display:grid;gap:12px;padding:14px 16px}
+.form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--text-primary)}
+.form input,.form textarea{height:46px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);font:inherit;font-size:15px;font-weight:400;background:var(--surface-white);color:var(--text-primary);width:100%;box-sizing:border-box}
+.form textarea{height:72px;padding:10px 12px;resize:none}
+.form input:focus,.form textarea:focus{outline:0;border-color:var(--brand-amber);box-shadow:var(--focus-ring)}
+.form .bad input{border-color:var(--danger)}
+.form .err{color:var(--danger);font-size:12px;font-weight:600}
+.done{display:grid;justify-items:center;text-align:center;gap:12px;padding:28px 8px}
+.done__hex{width:88px;height:76px;clip-path:var(--hex-clip);background:var(--brand-amber);display:grid;place-items:center;color:var(--brand-charcoal);font:800 32px var(--font-heading)}
+.done h1{font-size:24px;font-weight:800}
+.added{display:block;font-size:12px;font-weight:600;color:var(--success)}
+.buy-bar .hx-btn{white-space:nowrap}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-white);cursor:pointer;font-weight:600;font-size:14px}
+.pay label.on{border:2px solid var(--brand-amber);background:var(--amber-50);padding:11px 13px}
+.pay input{width:20px;height:20px;accent-color:var(--brand-amber);margin:0;flex-shrink:0}
+.pay small{display:block;font-weight:400;font-size:12px;color:var(--text-secondary)}
+.pay-note{padding:12px 14px;border-radius:var(--radius-control);background:var(--surface-highlight);font-size:13px}
+
+/* Black Jaguar family theme */
+.theme-jaguar .pd-hero{background:var(--jaguar-black)}
+.theme-jaguar .pd-hero::before{background:#2A251C}
+.theme-jaguar .app-bar{background:var(--jaguar-black);border-color:#2A251C}
+.theme-jaguar .app-bar__back{color:var(--family-jaguar)}
+.theme-jaguar .pd-fam{color:var(--family-jaguar)}
+
+/* Contact */
+.contact-row{display:flex;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--border-subtle);font-size:14px;color:var(--text-primary);text-decoration:none}
+.contact-row:first-child{border-top:0}
+.contact-row span.h{flex-shrink:0;width:30px;height:26px;clip-path:var(--hex-clip);background:var(--amber-100)}
+.contact-row small{display:block;font-size:12px;color:var(--text-secondary)}
+.empty{text-align:center;padding:40px 16px;display:grid;gap:8px;justify-items:center;color:var(--text-secondary);font-size:14px}
+.empty span{width:48px;height:42px;clip-path:var(--hex-clip);background:var(--neutral-100)}
+</style>
+</head>
+<body class="show-gaps">
+
+<header class="pg-head">
+  <div class="hx-container">
+    <span class="hx-eyebrow"><span class="hx-hex"></span>Mobile app · screen design v1</span>
+    <h1>Hexagon Pharm app</h1>
+    <p>Every phone below is clickable. Tap a product to open it, add it to the cart, then go through checkout. The cart is shared by all phones and starts with two sample items. All product facts, prices and pictures come from hexagonpharm.com or the product packs, as of 15 December 2026; prices, doses and pack sizes confirmed by Hexagon Pharm on 16 December 2026 override the website. Nothing is made up: where the website has no information, a dashed amber box says what is missing.</p>
+    <p lang="ar" dir="rtl" style="font-family:var(--font-arabic)">النسخة العربية ترجمة لنص الموقع الإنجليزي كما هو، بدون أي إضافة. لازم حد من الشركة يراجعها قبل ما الأبليكيشن ينزل.</p>
+    <div class="pg-tools">
+      <div class="seg" role="group" aria-label="App language"><button data-page-lang="ar" lang="ar" aria-pressed="true">العربية</button><button data-page-lang="en" aria-pressed="false">English</button></div>
+      <label><input type="checkbox" id="toggle-gaps" checked> Show missing-data boxes</label>
+      <a href="#data">Jump to the data checklist ↓</a>
+    </div>
+  </div>
+</header>
+
+<div class="pg-phones">
+  <div class="pg-phone-wrap"><div class="phone" data-start="home"></div><span class="pg-caption">1 · Home</span></div>
+  <div class="pg-phone-wrap"><div class="phone" data-start="products"></div><span class="pg-caption">2 · Products, with prices</span></div>
+  <div class="pg-phone-wrap"><div class="phone" data-start="detail:nanobee-iron"></div><span class="pg-caption">3 · Product detail</span></div>
+  <div class="pg-phone-wrap"><div class="phone" data-start="detail:black-jaguar"></div><span class="pg-caption">4 · Product detail, Black Jaguar theme</span></div>
+  <div class="pg-phone-wrap"><div class="phone" data-start="detail:nanobee-on-spray"></div><span class="pg-caption">5 · Product with two sizes</span></div>
+  <div class="pg-phone-wrap"><div class="phone" data-start="contact"></div><span class="pg-caption">6 · Contact</span></div>
+  <div class="pg-phone-wrap"><div class="phone" data-start="cart"></div><span class="pg-caption">7 · Cart and total</span></div>
+  <div class="pg-phone-wrap"><div class="phone" data-start="checkout"></div><span class="pg-caption">8 · Checkout: tap "Confirm order"</span></div>
+</div>
+
+<section class="pg-section" id="wa">
+  <div class="hx-container">
+    <div class="hx-section-header">
+      <span class="hx-eyebrow"><span class="hx-hex"></span>WhatsApp order alert</span>
+      <h2>The message Hexagon Pharm receives for each order</h2>
+      <p>Sent by the server as soon as an order is confirmed (AC-O-14). Confirm an order in phone 8 to see it filled in. The order number format is decided with the order system.</p>
+    </div>
+    <pre id="wa-msg" dir="rtl" lang="ar" style="white-space:pre-wrap;font-family:var(--font-arabic);font-size:15px;line-height:1.7;max-width:420px;margin:0;padding:16px 18px;background:#DCF8C6;border-radius:14px 14px 4px 14px;color:#111;box-shadow:var(--shadow-1)">لم يتم تأكيد أي طلب بعد.</pre>
+  </div>
+</section>
+
+<section class="pg-section" id="data">
+  <div class="hx-container">
+    <div class="hx-section-header">
+      <span class="hx-eyebrow"><span class="hx-hex"></span>Data checklist</span>
+      <h2>What each product screen has, and what's missing</h2>
+      <p>✓ = taken from the website or the pack. Send the missing items (pack photos or the leaflet text) and they drop straight into the screens.</p>
+    </div>
+    <div style="overflow-x:auto"><table class="pg-table" id="checklist"></table></div>
+  </div>
+</section>
+
+<script>
+/* ===== Product data — sources: hexagonpharm.com product pages (read 2026-12-15) and supplied pack photos ===== */
+const SITE = 'https://hexagonpharm.com/wp-content/uploads/';
+const LOCAL = '../hexagon-design-system/assets/products/';
+const FAMILIES = [
+  {id:'nanobee', name:'NanoBee', fam:'var(--family-nanobee)', soft:'var(--family-nanobee-soft)'},
+  {id:'bacillus', name:'Nano Bacillus', fam:'var(--family-bacillus)', soft:'var(--family-bacillus-soft)'},
+  {id:'nanochest', name:'NanoChest', fam:'var(--family-nanochest)', soft:'var(--family-nanochest-soft)'},
+  {id:'gutis', name:'Nano Gutis', fam:'var(--family-gutis)', soft:'var(--family-gutis-soft)'},
+  {id:'jaguar', name:'Black Jaguar', fam:'var(--family-jaguar)', soft:'var(--family-jaguar-soft)'},
+  {id:'nanolase', name:'Nanolase', fam:'var(--neutral-500)', soft:'var(--neutral-50)'},
+  {id:'nanovita', name:'NanoVita', fam:'var(--vita-pinacolada)', soft:'#DDF3F3'}
+];
+const BEE_ALLERGY = 'Not for people allergic to bee stings or bee products.';
+const PRODUCTS = [
+  {id:'nanobee-tablets', fam:'nanobee', name:'Nanobee Enteric Coated Tablets', ar:'أقراص نانوبي المغلفة معوياً', form:'Enteric coated tablets', pack:'20 tablets',
+   sizes:[{label:'Box', price:320}], img:LOCAL+'product-nanobee-tablets.png', featured:true,
+   comp:[{n:'Bee venom', r:'Active ingredient'},{n:'Freeze-dried royal jelly'},{n:'Enteric coating', r:'Protects the ingredients from stomach acid'}],
+   uses:['Supports immunity and vitality','Supports digestive health','Helps nutrient absorption'],
+   dose:'One tablet daily with a meal.',
+   warn:['Adults only.',BEE_ALLERGY,'Ask your doctor if you are pregnant or breastfeeding.']},
+  {id:'nanobee-iron', fam:'nanobee', name:'Nano Bee Iron Tablets', ar:'نانو بي آيرون', form:'Liposomal iron tablets', pack:'30 tablets',
+   sizes:[{label:'Box', price:180}], img:SITE+'2026/12/nanobee-iron.jpg', featured:true, badge:'New',
+   comp:[{n:'Liposomal iron', a:'17 mg'},{n:'Folate (DFE)', a:'680 mcg'},{n:'Vitamin B12', a:'10 mcg'},{n:'Vitamin B6', a:'5 mg'},{n:'Zinc', a:'12 mg'},{n:'Copper', a:'1000 mcg'}],
+   compNote:'Per tablet. A phospholipid layer surrounds the iron. Contains no bee products.',
+   uses:['Helps reduce tiredness and fatigue','Supports immune system health','Supports haemoglobin formation and oxygen transport'],
+   dose:'One tablet daily, before or after meals.',
+   warn:['Adults only. Food supplement, not a medicine.','Ask your doctor if you are pregnant, breastfeeding, chronically ill or taking medication.','Do not exceed the recommended dose.','Keep out of reach of children.']},
+  {id:'nanobee-free', fam:'nanobee', name:'NanoBee Free Ointment', ar:'نانو بـي فري', form:'Skin healing ointment', pack:'20 g',
+   sizes:[{label:'Box', price:250}], img:SITE+'2024/11/c8eaf38a-6c65-47a9-96a2-58786b60e927.jpg', featured:true,
+   comp:[{n:'Honey'},{n:'Propolis'},{n:'Royal jelly'},{n:'Bee venom'},{n:'Zinc oxide', a:'15%'}],
+   uses:['Moisturizes dry, irritated skin','Forms a protective layer','Supports skin renewal','For burns, wounds and scars'],
+   dose:'Clean the area, apply a thin layer and massage gently. Use at least twice a day until the skin improves.',
+   warn:['For external use only.','Do a patch test first.',BEE_ALLERGY,'See a doctor for serious burns or deep wounds.']},
+  {id:'nanobee-nasal', fam:'nanobee', name:'Nanobee Nasal Spray', ar:'بخاخ الأنف نانوبـي', form:'Nasal spray', pack:'30 ml',
+   sizes:[{label:'Bottle', price:100}], img:SITE+'2024/11/nanobee.webp',
+   comp:[{n:'Hyaluronic acid'},{n:'Seawater'},{n:'Glycerin'},{n:'Panthenol'},{n:'Aloe vera'},{n:'Menthol'},{n:'Eucalyptus oil'}],
+   uses:['24-hour moisture','Cleanses the nasal passages','Relief when the nose is dry or stuffy','Relief from congestion and seasonal allergy symptoms'],
+   dose:'Once or twice daily.',
+   warn:['Ask a doctor before use in children.']},
+  {id:'nanobee-on-spray', fam:'nanobee', name:'Nanobee ON Spray', ar:'نانوبي أون سبراي', form:'Mosquito & fly repellent spray', pack:null,
+   sizes:[{label:'20 ml', price:50, img:SITE+'2024/11/13.png'},{label:'100 ml', price:190, img:SITE+'2024/11/10.png'}], img:SITE+'2024/11/10.png',
+   comp:[{n:'Citronella oil'},{n:'Eucalyptus oil'},{n:'Peppermint oil'}],
+   uses:['Repels mosquitoes and flies','For outdoor and travel use'],
+   dose:'Apply to exposed skin, avoiding the eyes and mouth.',
+   warn:['Ask a doctor before use on young children.']},
+  {id:'nano-gutis', fam:'gutis', name:'Nano Gutis Chewable Tablets', ar:'نانو جاتس أقراص مضغ بطعم البرتقال', form:'Chewable tablets · Orange flavor', pack:'20 tablets',
+   sizes:[{label:'Box', price:140}], img:LOCAL+'nano-gutis-box.jpeg', featured:true,
+   comp:[{n:'Calcium carbonate'},{n:'Sodium bicarbonate'},{n:'Mucoadhesive polymer'}],
+   uses:['Helps neutralize stomach acidity','Eases heartburn','Forms a protective layer on the stomach lining'],
+   dose:'1 to 4 tablets daily, or as directed by your doctor.',
+   warn:['Adults only. Food supplement, not a medicine.','Contains sodium and an artificial sweetener.','Ask your doctor if you are pregnant or breastfeeding, or have high blood pressure, heart or kidney disease, or kidney stones.','Keep 2 hours between Nano Gutis and any medicine.','See a doctor if symptoms last more than two weeks.']},
+  {id:'black-jaguar', fam:'jaguar', name:'Hexa Black Jaguar', ar:'هيكسا بلاك جاجوار', form:'Dietary supplement for men · Sachets', pack:'Box of 10 sachets, 15 g each',
+   sizes:[{label:'Box', price:300}], img:LOCAL+'black-jaguar-sachet.png', featured:true, theme:'jaguar',
+   comp:[{n:'Bee honey'},{n:'Royal jelly'},{n:'Propolis'}],
+   uses:['Supports immune system health','Boosts energy and activity','Helps resist stress and fatigue'],
+   dose:'One sachet every morning, or as directed by your doctor.',
+   warn:[BEE_ALLERGY,'Food supplement, not a medicine.','Ask your doctor if you are chronically ill or taking medication.','Do not exceed the recommended dose.','Store below 30°C.'],},
+  {id:'bacillus-plus', fam:'bacillus', name:'Nano Bacillus Plus', ar:'نانو باسيلاس بلس', form:'Chewable tablets', pack:'20 tablets',
+   sizes:[{label:'Box', price:130}], img:SITE+'2024/11/9.png',
+   comp:[{n:'Lactobacillus acidophilus', r:'Probiotic'},{n:'Vitamins A, C, D3, E'},{n:'Vitamins B6 & B12'},{n:'Biotin'},{n:'Folate'},{n:'Zinc'},{n:'Iodine'}],
+   uses:['Supports digestion','Supports immunity','Supports energy metabolism and reduces fatigue','Supports skin, hair and nails'],
+   dose:'One tablet twice a day.',
+   warn:['Do not exceed the dose.','Take care when combining with other vitamin supplements.']},
+  {id:'bacillus-drops', fam:'bacillus', name:'Nano Bacillus Drops', ar:'نانو باسيلاس دروبس', form:'Drops', pack:'10 ml',
+   sizes:[{label:'Bottle', price:85}], img:SITE+'2024/11/nanobee-dropper-01.png',
+   comp:[{n:'Lactobacillus reuteri', r:'Probiotic'},{n:'Vitamin D3'}],
+   uses:['Supports gut balance and digestion','Supports immunity','Supports bone health'],
+   dose:'5 drops once a day.', warn:null},
+  {id:'nano-chest', fam:'nanochest', name:'Nano Chest Syrup', ar:'نانو شيست', form:'Syrup', pack:'100 ml',
+   sizes:[{label:'Bottle', price:65}], img:SITE+'2024/11/4-1.png',
+   comp:[{n:'Organic propolis'},{n:'Honey'},{n:'Thyme extract'},{n:'Vitamin C'}],
+   uses:['Supports immunity and respiratory comfort','Helps soothe the throat','Relief at the first signs of cold and flu'],
+   dose:'5 ml, three times a day.',
+   warn:['Not for infants under 1 year (contains honey).',BEE_ALLERGY]},
+  {id:'nanolase', fam:'nanolase', name:'Nanolase Syrup', ar:'نانوليز شراب إنزيم هاضم', form:'Syrup · Orange flavor', pack:'100 ml',
+   sizes:[{label:'Bottle', price:70}], img:SITE+'2026/12/nanolase-syrup.jpg',
+   comp:[{n:'Alpha-amylase', a:'330 UCP / 1 ml', r:'Digestive enzyme'},{n:'Artificial sweetener'}],
+   uses:['Helps relieve throat pain, redness and swelling','Improves swallowing comfort','Digestive enzyme with anti-inflammatory and anti-edema action'],
+   dose:'One teaspoon (5 ml) once daily with food. Do not use for more than 5 days without asking your doctor. Children from 6 months: as directed by your doctor.',
+   warn:['Food supplement, not a medicine. Contains an artificial sweetener.','Ask your doctor if you are pregnant, breastfeeding, diabetic or taking medication.','Stop and consult a doctor if any reaction appears.','Store below 30°C away from direct sunlight.']},
+  {id:'nanovita', fam:'nanovita', name:'Nano Vita+ Vitamins Water', ar:'نانو فيتا', form:'Vitamin water · 5 flavors', pack:'600 ml', soon:true,
+   sizes:[], img:LOCAL+'nanovita-bottles.jpg',
+   gaps:['Vitamins: the website says A, B, C and E; the bottle label says A, B, C, D. Which is correct?','Name: the website says "Nano Vita+"; the bottle says "Vita+ Drink". Which name should the app use?'],
+   comp:[{n:'Vitamins A, B, C and E'},{n:'Biotin'},{n:'Zinc'},{n:'Electrolytes'}],
+   uses:['Supports immune system health'], dose:null, warn:['Contains an artificial sweetener.']},
+  {id:'nanobee-serum', fam:'nanobee', name:'Nanobee Serum', ar:'نانوبي سيرم', form:'Skincare serum', pack:'50 ml', soon:true,
+   sizes:[], img:LOCAL+'nanobee-serum.webp',
+   comp:[{n:'Bee venom'},{n:'Royal jelly'},{n:'Hyaluronic acid'}],
+   gaps:['The bottle label spells "REJUVINATE"; the correct spelling is "REJUVENATE". Worth fixing before printing.'],
+   uses:['Reduces wrinkles','Boosts skin renewal','Deep hydration','Antioxidant protection'], dose:null, warn:null}
+];
+
+/* ===== Arabic copy =====
+   Translated from the English website text above, sentence by sentence — no new claims.
+   DRAFT: must be reviewed by Hexagon Pharm before release. Product names use the spelling on hexagonpharm.com. */
+const BEE_ALLERGY_AR = 'غير مناسب لمن لديهم حساسية من لسع النحل أو منتجات النحل.';
+const FAMILY_AR = {nanobee:'نانو بي', bacillus:'نانو باسيلاس', nanochest:'نانو شيست', gutis:'نانو جاتس', jaguar:'بلاك جاجوار', nanolase:'نانوليز', nanovita:'نانو فيتا'};
+const SIZE_AR = {'Box':'العلبة', 'Bottle':'العبوة', 'Price':'السعر', '20 ml':'20 مل', '100 ml':'100 مل'};
+const AR = {
+  'nanobee-tablets': {form:'أقراص مغلفة معوياً', pack:'20 قرص',
+    comp:[['سم النحل','المادة الفعالة'],['غذاء ملكات النحل المجفف بالتجميد'],['غلاف معوي','يحمي المكونات من حمض المعدة']],
+    uses:['يدعم المناعة والحيوية','يدعم صحة الجهاز الهضمي','يساعد على امتصاص العناصر الغذائية'],
+    dose:'قرص واحد يومياً مع الوجبة.',
+    warn:['للبالغين فقط.', BEE_ALLERGY_AR, 'استشر طبيبك في حالة الحمل أو الرضاعة.']},
+  'nanobee-iron': {name:'نانو بي آيرون أقراص', form:'أقراص حديد ليبوسومي', pack:'30 قرص',
+    comp:[['حديد ليبوسومي'],['فولات (DFE)'],['فيتامين ب12'],['فيتامين ب6'],['زنك'],['نحاس']],
+    amt:['17 مجم','680 ميكروجرام','10 ميكروجرام','5 مجم','12 مجم','1000 ميكروجرام'],
+    compNote:'الكميات لكل قرص. الحديد محاط بطبقة من الفوسفوليبيد. لا يحتوي على أي منتجات من النحل.',
+    uses:['يساعد على تقليل التعب والإرهاق','يدعم صحة الجهاز المناعي','يدعم تكوين الهيموجلوبين ونقل الأكسجين'],
+    dose:'قرص واحد يومياً، قبل الأكل أو بعده.',
+    warn:['للبالغين فقط. مكمل غذائي وليس دواء.','استشر طبيبك في حالة الحمل أو الرضاعة أو الأمراض المزمنة أو تناول أدوية.','لا تتجاوز الجرعة الموصى بها.','يُحفظ بعيداً عن متناول الأطفال.']},
+  'nanobee-free': {form:'مرهم لالتئام الجلد', pack:'20 جم',
+    comp:[['عسل'],['بروبوليس (صمغ النحل)'],['غذاء ملكات النحل'],['سم النحل'],['أكسيد الزنك']], amt:[null,null,null,null,'15%'],
+    uses:['يرطب الجلد الجاف والمتهيج','يكوّن طبقة حماية على الجلد','يدعم تجدد الجلد','للحروق والجروح والندبات'],
+    dose:'نظّف المنطقة، ثم ضع طبقة رقيقة ودلّك برفق. استخدمه مرتين يومياً على الأقل حتى يتحسن الجلد.',
+    warn:['للاستعمال الخارجي فقط.','جرّبه أولاً على مساحة صغيرة من الجلد.', BEE_ALLERGY_AR, 'استشر الطبيب في حالة الحروق الشديدة أو الجروح العميقة.']},
+  'nanobee-nasal': {form:'بخاخ للأنف', pack:'30 مل',
+    comp:[['حمض الهيالورونيك'],['ماء البحر'],['جلسرين'],['بانثينول'],['صبار (ألوفيرا)'],['منثول'],['زيت الأوكالبتوس']],
+    uses:['ترطيب يدوم 24 ساعة','ينظف الممرات الأنفية','راحة عند جفاف الأنف أو انسداده','يخفف الاحتقان وأعراض الحساسية الموسمية'],
+    dose:'مرة أو مرتين يومياً.',
+    warn:['استشر الطبيب قبل استخدامه للأطفال.']},
+  'nanobee-on-spray': {form:'بخاخ طارد للناموس والذباب',
+    comp:[['زيت السترونيلا'],['زيت الأوكالبتوس'],['زيت النعناع']],
+    uses:['يطرد الناموس والذباب','للاستخدام في الأماكن المفتوحة وفي السفر'],
+    dose:'يُرش على الجلد المكشوف مع تجنب العينين والفم.',
+    warn:['استشر الطبيب قبل استخدامه للأطفال الصغار.']},
+  'nano-gutis': {form:'أقراص مضغ · بطعم البرتقال', pack:'20 قرص',
+    comp:[['كربونات الكالسيوم'],['بيكربونات الصوديوم'],['بوليمر لاصق للأغشية المخاطية']],
+    uses:['يساعد على معادلة حموضة المعدة','يخفف حرقة المعدة','يكوّن طبقة حماية على بطانة المعدة'],
+    dose:'من 1 إلى 4 أقراص يومياً، أو حسب إرشادات الطبيب.',
+    warn:['للبالغين فقط. مكمل غذائي وليس دواء.','يحتوي على صوديوم ومُحلٍّ صناعي.','استشر طبيبك في حالة الحمل أو الرضاعة، أو ارتفاع ضغط الدم، أو أمراض القلب أو الكلى، أو حصوات الكلى.','اترك ساعتين بين نانو جاتس وأي دواء.','استشر الطبيب إذا استمرت الأعراض أكثر من أسبوعين.']},
+  'black-jaguar': {form:'مكمل غذائي للرجال · أكياس', pack:'علبة 10 أكياس، 15 جم للكيس',
+    comp:[['عسل نحل'],['غذاء ملكات النحل'],['بروبوليس (صمغ النحل)']],
+    uses:['يدعم صحة الجهاز المناعي','يزيد الطاقة والنشاط','يساعد على مقاومة الضغط والإرهاق'],
+    dose:'ساشيه واحد كل صباح، أو حسب إرشادات الطبيب.',
+    warn:[BEE_ALLERGY_AR,'مكمل غذائي وليس دواء.','استشر طبيبك في حالة الأمراض المزمنة أو تناول أدوية.','لا تتجاوز الجرعة الموصى بها.','يُحفظ في درجة حرارة أقل من 30 درجة مئوية.'],},
+  'bacillus-plus': {form:'أقراص مضغ', pack:'20 قرص', dose:'قرص واحد مرتين يومياً.',
+    comp:[['لاكتوباسيلس أسيدوفيلس','بروبيوتيك'],['فيتامينات أ، ج، د3، هـ'],['فيتامين ب6 وب12'],['بيوتين'],['فولات'],['زنك'],['يود']],
+    uses:['يدعم الهضم','يدعم المناعة','يدعم إنتاج الطاقة ويقلل الإرهاق','يدعم صحة البشرة والشعر والأظافر'],
+    warn:['لا تتجاوز الجرعة.','احذر عند تناوله مع مكملات فيتامينات أخرى.']},
+  'bacillus-drops': {form:'نقط', pack:'10 مل', dose:'5 نقط مرة واحدة يومياً.',
+    comp:[['لاكتوباسيلس رويتري','بروبيوتيك'],['فيتامين د3']],
+    uses:['يدعم توازن الأمعاء والهضم','يدعم المناعة','يدعم صحة العظام']},
+  'nano-chest': {form:'شراب', pack:'100 مل', dose:'5 مل، 3 مرات يومياً.',
+    comp:[['بروبوليس عضوي'],['عسل'],['مستخلص الزعتر'],['فيتامين ج']],
+    uses:['يدعم المناعة وراحة الجهاز التنفسي','يساعد على تلطيف الحلق','يخفف أعراض البرد والإنفلونزا عند بدايتها'],
+    warn:['غير مناسب للرضع أقل من سنة (يحتوي على عسل).', BEE_ALLERGY_AR]},
+  'nanolase': {form:'شراب · بطعم البرتقال', pack:'100 مل',
+    comp:[['ألفا أميليز','إنزيم هاضم'],['مُحلٍّ صناعي']], amt:['330 UCP / 1 مل', null],
+    uses:['يساعد على تخفيف ألم الحلق واحمراره وتورمه','يحسّن راحة البلع','إنزيم هاضم مضاد للالتهاب والتورم'],
+    dose:'ملعقة صغيرة (5 مل) مرة واحدة يومياً مع الأكل. لا تستخدمه أكثر من 5 أيام دون استشارة طبيبك. الأطفال من عمر 6 شهور: حسب إرشادات الطبيب.',
+    warn:['مكمل غذائي وليس دواء. يحتوي على مُحلٍّ صناعي.','استشر طبيبك في حالة الحمل أو الرضاعة أو السكري أو تناول أدوية.','توقف عن الاستخدام واستشر الطبيب عند ظهور أي رد فعل.','يُحفظ في درجة حرارة أقل من 30 درجة مئوية بعيداً عن ضوء الشمس المباشر.']},
+  'nanovita': {name:'نانو فيتا+ مياه فيتامينات', form:'مياه فيتامينات · 5 نكهات', pack:'600 مل',
+    comp:[['فيتامينات أ، ب، ج، هـ'],['بيوتين'],['زنك'],['أملاح معدنية (إلكتروليتات)']],
+    uses:['يدعم صحة الجهاز المناعي'], warn:['يحتوي على مُحلٍّ صناعي.'],
+    gaps:['الفيتامينات: الموقع كاتب أ، ب، ج، هـ، والزجاجة كاتبة A, B, C, D. أنهي الصح؟','الاسم: الموقع كاتب «Nano Vita+» والزجاجة كاتبة «Vita+ Drink». الأبليكيشن يستخدم أنهي اسم؟']},
+  'nanobee-serum': {form:'سيرم للعناية بالبشرة', pack:'50 مل',
+    comp:[['سم النحل'],['غذاء ملكات النحل'],['حمض الهيالورونيك']],
+    gaps:['الزجاجة مكتوب عليها «REJUVINATE» والصح «REJUVENATE». يستحسن يتصلح قبل الطباعة.'],
+    uses:['يقلل التجاعيد','يعزز تجدد البشرة','ترطيب عميق','حماية مضادة للأكسدة']}
+};
+
+/* ===== Interface text ===== */
+const UI = {
+  en: {cart:'Cart', addToCart:'Add to cart', inCart:n => `${n} in your cart`, cartEmpty:'Your cart is empty.', browse:'Browse products', remove:'Remove',
+    subtotal:'Products', shipping:'Shipping', shippingNote:'flat rate, all governorates', total:'Total', checkout:'Checkout',
+    delivery:'Delivery details', fName:'Full name', fPhone:'Mobile number', fCity:'Governorate / city', fAddress:'Full address', fNotes:'Notes (optional)',
+    payment:'Payment', summary:'Order summary', confirm:'Confirm order', required:'Required', badPhone:'Enter an Egyptian mobile number: 11 digits starting with 01',
+    orderReceived:'Order received', orderText:ph => `We will call you on <bdi dir="ltr">${ph}</bdi> to confirm your order and delivery.`, backHome:'Back to home',
+    gapShip:'shipping fee and delivery areas', choosePay:'Choose a payment method', payCod:'Cash on delivery', payCodSub:'Pay the courier when the order arrives', payVf:'Vodafone Cash', payIp:'InstaPay', payTransferSub:'Transfer to the company number', transferNote:(m, total) => `After you confirm, transfer ${total} by ${m} to the company number. We will call you to confirm your order.`, gapPayNo:'the transfer number: the number given has 10 digits; an Egyptian mobile has 11. Confirm it before launch', gapOrderNo:'order number format — decided with the order system',
+    home:'Home', products:'Products', contact:'Contact', back:'‹ Back', share:'Share', otherLang:'عربي', otherLangCode:'ar',
+    search:'Search products', searchLong:'Search by name or use', all:'All', featured:'Featured', allProducts:'All products →',
+    families:'Product families', count:n => `${n} product${n === 1 ? '' : 's'}`, available:n => `${n} available`,
+    heroEyebrow:'Dedicated for innovations for life', heroTitle:'Better absorption = better results',
+    heroText:'Bee-derived ingredients, made nano-sized so your body gets more of the benefit.', seeAll:'See all products',
+    soonTitle:'NanoVita+ is coming soon', soonText:'Vitamin water in five flavors, 600 ml.',
+    noMatch:q => `No products match “${q}”.`, clear:'Clear search', from:'from ', comingSoon:'Coming soon', isAvailable:'Available', isNew:'New',
+    price:'Price', priceOf:l => l === 'Price' ? 'Price' : l + ' price', priceSize:l => 'Price · ' + l,
+    comp:'Composition', uses:'Uses', dose:'Dosage', warn:'Warnings', before:'Before you use it',
+    supplement:'Food supplements do not replace medicine your doctor prescribed.', ask:'Ask about this product',
+    contactIntro:"Questions about a product, or where to find it? We're here to help.", callWa:'Call or WhatsApp', email:'Email', address:'Address',
+    addressText:'Association Land, Unit 13, Plot 21, Ismailia, Egypt',
+    missing:'Missing: ', photo:'Photo needed',
+    gapPack:'pack size (how many tablets / ml in the box)', gapAmt:'amount of each ingredient per dose',
+    gapDose:'dosage — the website only says “follow the pack”. Send the pack or leaflet text.', gapWarn:'warnings — not on the website',
+    gapContact:'confirm the phone also works on WhatsApp, and add working hours if you want them shown'},
+  ar: {cart:'السلة', addToCart:'أضف إلى السلة', inCart:n => `${n} في سلتك`, cartEmpty:'سلتك فارغة.', browse:'تصفح المنتجات', remove:'إزالة',
+    subtotal:'المنتجات', shipping:'الشحن', shippingNote:'سعر ثابت لكل المحافظات', total:'الإجمالي', checkout:'إتمام الطلب',
+    delivery:'بيانات التوصيل', fName:'الاسم بالكامل', fPhone:'رقم الموبايل', fCity:'المحافظة / المدينة', fAddress:'العنوان بالتفصيل', fNotes:'ملاحظات (اختياري)',
+    payment:'طريقة الدفع', summary:'ملخص الطلب', confirm:'تأكيد الطلب', required:'مطلوب', badPhone:'اكتب رقم موبايل مصري: 11 رقم يبدأ بـ 01',
+    orderReceived:'تم استلام طلبك', orderText:ph => `سنتصل بك على <bdi dir="ltr">${ph}</bdi> لتأكيد الطلب وموعد التوصيل.`, backHome:'العودة للرئيسية',
+    gapShip:'مصاريف الشحن والمناطق اللي بتوصلوا لها', choosePay:'اختر طريقة الدفع', payCod:'الدفع عند الاستلام', payCodSub:'ادفع للمندوب عند وصول الطلب', payVf:'فودافون كاش', payIp:'إنستا باي', payTransferSub:'تحويل على رقم الشركة', transferNote:(m, total) => `بعد التأكيد، حوّل ${total} عن طريق ${m} على رقم الشركة، وسنتصل بك لتأكيد الطلب.`, gapPayNo:'رقم التحويل: الرقم اللي اتبعت 10 أرقام والموبايل المصري 11. لازم يتأكد قبل الإطلاق', gapOrderNo:'شكل رقم الطلب — بيتحدد مع نظام الطلبات',
+    home:'الرئيسية', products:'المنتجات', contact:'تواصل معنا', back:'› رجوع', share:'مشاركة', otherLang:'EN', otherLangCode:'en',
+    search:'ابحث عن منتج', searchLong:'ابحث بالاسم أو الاستخدام', all:'الكل', featured:'منتجات مميزة', allProducts:'كل المنتجات ←',
+    families:'عائلات المنتجات', count:n => n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : `${n} منتجات`, available:n => `${n} منتج متوفر`,
+    heroEyebrow:'Dedicated for innovations for life', heroTitle:'امتصاص أفضل = نتائج أفضل',
+    heroText:'مكونات من النحل بتقنية النانو، ليستفيد جسمك منها أكثر.', seeAll:'تصفح كل المنتجات',
+    soonTitle:'نانو فيتا+ قريباً', soonText:'مياه فيتامينات بخمس نكهات، 600 مل.',
+    noMatch:q => `لا توجد منتجات تطابق «${q}».`, clear:'امسح البحث', from:'يبدأ من ', comingSoon:'قريباً', isAvailable:'متوفر', isNew:'جديد',
+    price:'السعر', priceOf:l => l === 'السعر' ? 'السعر' : 'سعر ' + l, priceSize:l => 'السعر · ' + l,
+    comp:'التركيب', uses:'الاستخدامات', dose:'الجرعة', warn:'التحذيرات', before:'قبل الاستخدام',
+    supplement:'المكملات الغذائية لا تغني عن الأدوية التي يصفها الطبيب.', ask:'اسأل عن المنتج',
+    contactIntro:'لديك سؤال عن منتج أو تريد معرفة أماكن توفره؟ نحن هنا للمساعدة.', callWa:'اتصال أو واتساب', email:'البريد الإلكتروني', address:'العنوان',
+    addressText:'أرض الجمعية، وحدة 13، قطعة 21، الإسماعيلية، مصر',
+    missing:'ناقص: ', photo:'محتاج صورة',
+    gapPack:'حجم العبوة (عدد الأقراص أو المللي في العلبة)', gapAmt:'كمية كل مكوّن في الجرعة',
+    gapDose:'الجرعة — الموقع كاتب «حسب العبوة» بس. ابعت صورة العلبة أو النشرة.', gapWarn:'التحذيرات — مش موجودة على الموقع',
+    gapContact:'أكّد إن الرقم عليه واتساب، وضيف مواعيد العمل لو عايزها تظهر'}
+};
+let LANG = 'ar';
+const T = () => UI[LANG];
+
+/* ===== Helpers ===== */
+const byId = id => PRODUCTS.find(p => p.id === id);
+const famOf = p => FAMILIES.find(f => f.id === p.fam);
+const famName = f => LANG === 'ar' ? FAMILY_AR[f.id] : f.name;
+const egpEn = n => 'EGP ' + n.toLocaleString('en-US');
+const egp = n => LANG === 'ar' ? `${n.toLocaleString('en-US')} ج.م` : egpEn(n);
+const priceFrom = p => p.sizes.length ? Math.min(...p.sizes.map(s => s.price)) : null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* The product as shown in the current language. */
+function loc(p) {
+  if (LANG === 'en') return p;
+  const a = AR[p.id] || {};
+  return {...p, name: a.name || p.ar, form: a.form || p.form, pack: p.pack ? a.pack : null,
+    sizes: p.sizes.map(s => ({...s, label: SIZE_AR[s.label] || s.label})),
+    comp: p.comp.map((c, i) => ({n: a.comp[i][0], r: a.comp[i][1], a: a.amt ? a.amt[i] : c.a})),
+    compNote: a.compNote, uses: a.uses, dose: p.dose ? a.dose : null, warn: p.warn ? a.warn : null, gaps: p.gaps ? a.gaps : null};
+}
+const ICON = {
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>'
+};
+const img = (src, alt) => src
+  ? `<img src="${src}" alt="${esc(alt)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;missing-img&quot;><span></span>${T().photo}</div>'">`
+  : `<div class="missing-img"><span></span>${T().photo}</div>`;
+const gap = text => `<div class="gap">${T().missing}${esc(text)}</div>`;
+
+/* ===== Screens ===== */
+function tile(raw) {
+  const p = loc(raw), t = T(), f = famOf(p), from = priceFrom(p);
+  const price = p.soon ? `<span class="hx-badge hx-badge--dot hx-badge--coming-soon">${t.comingSoon}</span>`
+    : `${p.sizes.length > 1 ? `<small>${t.from}</small>` : ''}${egp(from)}`;
+  return `<button class="tile" data-go="detail:${p.id}">
+    <div class="tile__img">${img(p.img, p.name)}${p.badge ? `<span class="hx-badge hx-badge--dark">${t.isNew}</span>` : ''}</div>
+    <div class="tile__body"><span class="tile__fam">${famName(f)}</span><span class="tile__name">${esc(p.name)}</span>
+      <span class="tile__pack">${esc(p.pack || p.form)}</span><span class="tile__price">${price}</span></div></button>`;
+}
+
+function homeScreen() {
+  const t = T(), featured = PRODUCTS.filter(p => p.featured);
+  const fams = FAMILIES.filter(f => f.id !== 'nanovita').map(f => {
+    const n = PRODUCTS.filter(p => p.fam === f.id && !p.soon).length;
+    return `<button class="fam" style="--fam:${f.fam};--fam-soft:${f.soft}" data-go="products:${f.id}"><span class="h"></span><b>${famName(f)}</b><small>${t.count(n)}</small></button>`;
+  }).join('');
+  return {bar: `<div class="app-bar"><span class="hx-header__brand"><img src="../hexagon-design-system/assets/logo/hexagonpharm-symbol.png" alt="" height="30"><img src="../hexagon-design-system/assets/logo/hexagonpharm-wordmark.png" alt="Hexagon Pharm" height="12"></span><button class="hx-lang" lang="${t.otherLangCode}" data-lang="${t.otherLangCode}">${t.otherLang}</button></div>`,
+    body: `<div class="scr">
+      <section class="home-hero"><span class="hx-eyebrow" lang="en" dir="ltr">${t.heroEyebrow}</span><h1>${t.heroTitle}</h1><p>${t.heroText}</p>
+        <div><button class="hx-btn hx-btn--accent" data-go="products">${t.seeAll}</button></div></section>
+      <button class="search" data-go="products" style="cursor:text;font-family:inherit;text-align:start">${ICON.search}<span style="color:var(--text-secondary);font-size:15px">${t.search}</span></button>
+      <div class="sec-title"><h2>${t.featured}</h2><a data-go="products">${t.allProducts}</a></div>
+      <div class="rail">${featured.map(tile).join('')}</div>
+      <div class="sec-title"><h2>${t.families}</h2></div>
+      <div class="fam-row">${fams}</div>
+      <div class="soon" data-go="detail:nanovita" style="cursor:pointer"><img src="${LOCAL}nanovita-bottles.jpg" alt="" style="width:84px;height:48px;object-fit:contain;flex-shrink:0"><div><b>${t.soonTitle}</b><p>${t.soonText}</p></div></div>
+    </div>`};
+}
+
+function productsScreen(state) {
+  const t = T(), famId = state.fam || 'all', q = (state.q || '').trim().toLowerCase();
+  /* Search matches both languages, so "iron" and "آيرون" both work. */
+  const list = PRODUCTS.filter(p => (famId === 'all' || p.fam === famId) &&
+    (!q || [p.name, p.ar, p.form, famOf(p).name, FAMILY_AR[p.fam], (AR[p.id] || {}).form, ...((AR[p.id] || {}).uses || []), ...p.uses].join(' ').toLowerCase().includes(q)));
+  const chips = [{id:'all'}, ...FAMILIES].map(f =>
+    `<button class="chip" data-fam="${f.id}" aria-pressed="${f.id === famId}">${f.id === 'all' ? t.all : famName(f)}</button>`).join('');
+  return {bar: `<div class="app-bar"><span class="app-bar__title">${t.products}</span><span class="hx-badge">${t.available(PRODUCTS.filter(p=>!p.soon).length)}</span></div>`,
+    body: `<div class="scr">
+      <label class="search">${ICON.search}<input type="search" placeholder="${t.searchLong}" value="${esc(state.q || '')}" data-search></label>
+      <div class="chips">${chips}</div>
+      ${list.length ? `<div class="grid2">${list.map(tile).join('')}</div>` : `<div class="empty"><span></span>${t.noMatch(esc(state.q))}<button class="hx-btn hx-btn--secondary hx-btn--sm" data-clear>${t.clear}</button></div>`}
+    </div>`};
+}
+
+function detailScreen(state) {
+  const t = T(), p = loc(byId(state.id)), f = famOf(p);
+  const si = Math.min(state.size || 0, Math.max(p.sizes.length - 1, 0));
+  const size = p.sizes[si], heroImg = (size && size.img) || p.img;
+  const priceLabel = !size ? '' : p.sizes.length > 1 ? t.priceSize(size.label) : t.priceOf(size.label);
+  const cur = LANG === 'ar' ? 'ج.م' : 'EGP';
+  const compRows = p.comp.map(c => `<div class="hx-panel__row"><div><span class="hx-panel__name">${esc(c.n)}</span>${c.r ? `<span class="hx-panel__role">${esc(c.r)}</span>` : ''}</div>${c.a ? `<span class="hx-panel__amount">${esc(c.a)}</span>` : ''}</div>`).join('');
+  const amountsMissing = !p.comp.some(c => c.a);
+  const otherName = LANG === 'ar' ? byId(p.id).name : p.ar;
+  const priceBlock = p.soon
+    ? `<div class="price-card"><div><div class="price-card__label">${t.price}</div><span class="hx-badge hx-badge--dot hx-badge--coming-soon">${t.comingSoon}</span></div></div>`
+    : `<div class="price-card"><div><div class="price-card__label">${priceLabel}</div><div class="price-card__value">${LANG === 'ar' ? `${size.price}<small>${cur}</small>` : `<small>${cur}</small>${size.price}`}</div></div>
+       ${p.sizes.length > 1 ? `<div class="sizes">${p.sizes.map((s, i) => `<button class="size" data-size="${i}" aria-pressed="${i === si}">${s.label}</button>`).join('')}</div>` : `<span class="hx-badge hx-badge--dot hx-badge--available">${t.isAvailable}</span>`}</div>`;
+  return {theme: p.theme, bar: `<div class="app-bar"><button class="app-bar__back" data-back>${t.back}</button><button class="icon-btn" aria-label="${t.share}">${ICON.share}</button></div>`,
+    body: `<div class="pd-hero">${img(heroImg, p.name)}</div>
+    <div class="scr">
+      <div class="pd-head">
+        <span class="hx-eyebrow pd-fam"><span class="hx-hex" style="background:${f.fam}"></span>${famName(f)}</span>
+        <h1>${esc(p.name)}</h1>
+        <span class="pd-ar" dir="${LANG === 'ar' ? 'ltr' : 'rtl'}" lang="${LANG === 'ar' ? 'en' : 'ar'}">${esc(otherName)}</span>
+        <span class="pd-meta">${esc(p.form)}${p.pack ? ' · ' + esc(p.pack) : ''}</span>
+        ${p.pack ? '' : gap(t.gapPack)}
+      </div>
+      ${priceBlock}
+      ${(p.gaps || []).map(gap).join('')}
+      <nav class="jump"><button class="chip" data-jump="comp">${t.comp}</button><button class="chip" data-jump="uses">${t.uses}</button><button class="chip" data-jump="dose">${t.dose}</button><button class="chip" data-jump="warn">${t.warn}</button></nav>
+      <section class="card" id="sec-comp"><div class="card__head"><span class="hx-hex hx-hex--md"></span><h3>${t.comp}</h3></div>${compRows}
+        ${p.compNote ? `<div class="hx-panel__note">${esc(p.compNote)}</div>` : ''}
+        ${amountsMissing ? `<div style="padding:0 16px 14px">${gap(t.gapAmt)}</div>` : ''}</section>
+      <section class="card" id="sec-uses"><div class="card__head"><span class="hx-hex hx-hex--md"></span><h3>${t.uses}</h3></div>
+        <div class="card__body"><ul class="hx-benefits">${p.uses.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div></section>
+      <section class="card" id="sec-dose"><div class="card__head"><span class="hx-hex hx-hex--md"></span><h3>${t.dose}</h3></div>
+        <div class="card__body">${p.dose ? `<div class="dose"><span class="dose__hex" dir="ltr">Rx</span><p>${esc(p.dose)}</p></div>` : gap(t.gapDose)}</div></section>
+      <section class="warn" id="sec-warn"><h3>${t.before}</h3>
+        ${p.warn ? `<ul>${p.warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : gap(t.gapWarn)}
+        <ul><li>${t.supplement}</li></ul></section>
+    </div>
+    ${p.soon ? '' : `<div class="buy-bar"><div class="buy-bar__price"><small>${priceLabel}</small>${egp(size.price)}${CART[p.id + ':' + si] ? `<span class="added">${t.inCart(CART[p.id + ':' + si])}</span>` : ''}</div><button class="hx-btn hx-btn--accent" data-add="${p.id}:${si}">${t.addToCart}</button></div>`}`};
+}
+
+function contactScreen() {
+  const t = T();
+  return {bar: `<div class="app-bar"><span class="app-bar__title">${t.contact}</span></div>`,
+    body: `<div class="scr">
+      <div style="display:grid;place-items:center;padding:12px 0"><img src="../hexagon-design-system/assets/logo/hexagonpharm-logo.png" alt="Hexagon Pharm" style="height:110px"></div>
+      <p style="text-align:center">${t.contactIntro}</p>
+      <div class="card">
+        <a class="contact-row" href="tel:+201064103537"><span class="h"></span><div><bdi dir="ltr">+20 106 410 3537</bdi><small>${t.callWa}</small></div></a>
+        <a class="contact-row" href="mailto:Info@hexagonpharm.com"><span class="h"></span><div><bdi dir="ltr">Info@hexagonpharm.com</bdi><small>${t.email}</small></div></a>
+        <div class="contact-row"><span class="h"></span><div>${t.addressText}<small>${t.address}</small></div></div>
+      </div>
+      ${gap(t.gapContact)}
+    </div>`};
+}
+
+/* ===== Cart (shared by all phones in this preview; the real app keeps it on the device) ===== */
+const CART = {'nano-gutis:0': 2, 'nanobee-on-spray:1': 1};   // sample items so the cart phones are not empty
+const cartQty = () => Object.values(CART).reduce((a, b) => a + b, 0);
+function cartLines() {
+  return Object.entries(CART).map(([key, qty]) => {
+    const [id, si] = key.split(':'); const p = loc(byId(id)); const size = p.sizes[+si];
+    return {key, p, size, qty, total: size.price * qty};
+  });
+}
+const cartTotal = () => cartLines().reduce((a, l) => a + l.total, 0);
+const SHIPPING = 80;   // flat rate to every governorate, decided 2026-12-16
+const orderTotal = () => cartTotal() + SHIPPING;
+function sumBlock(t) {
+  return `<div class="sum"><div><span>${t.subtotal} (${t.count(cartQty())})</span><b>${egp(cartTotal())}</b></div>
+    <div><span>${t.shipping} <small style="color:var(--text-secondary)">(${t.shippingNote})</small></span><b>${egp(SHIPPING)}</b></div>
+    <div class="total"><span>${t.total}</span><span>${egp(orderTotal())}</span></div></div>`;
+}
+
+function cartScreen() {
+  const t = T(), lines = cartLines();
+  const bar = `<div class="app-bar"><span class="app-bar__title">${t.cart}</span>${lines.length ? `<span class="hx-badge">${t.count(cartQty())}</span>` : ''}</div>`;
+  if (!lines.length) return {bar, body: `<div class="scr"><div class="empty"><span></span>${t.cartEmpty}<button class="hx-btn hx-btn--accent hx-btn--sm" data-go="products">${t.browse}</button></div></div>`};
+  return {bar, body: `<div class="scr">
+      <div class="card">${lines.map(l => `<div class="line">
+        <div class="line__img">${img(l.size.img || l.p.img, l.p.name)}</div>
+        <div><div class="line__name">${esc(l.p.name)}</div><div class="line__meta">${esc(l.p.sizes.length > 1 ? l.size.label : (l.p.pack || l.p.form))} · ${egp(l.size.price)}</div>
+          <div class="line__foot"><span class="qty"><button data-dec="${l.key}" aria-label="−" ${l.qty <= 1 ? 'disabled' : ''}>−</button><span>${l.qty}</span><button data-inc="${l.key}" aria-label="+">+</button></span>
+            <span class="line__price">${egp(l.total)}</span></div>
+          <button class="link-btn" data-remove="${l.key}">${t.remove}</button></div></div>`).join('')}</div>
+      <div class="card">${sumBlock(t)}</div>
+    </div>
+    <div class="buy-bar"><div class="buy-bar__price"><small>${t.total}</small>${egp(orderTotal())}</div><button class="hx-btn hx-btn--accent" data-go="checkout">${t.checkout}</button></div>`};
+}
+
+function checkoutScreen(state) {
+  const t = T(), f = state.form || (state.form = {}), err = state.errors || {};
+  state.uid = state.uid || Math.random().toString(36).slice(2);
+  const field = (k, label, type, area) => `<label class="${err[k] ? 'bad' : ''}">${label}
+      ${area ? `<textarea data-field="${k}">${esc(f[k] || '')}</textarea>` : `<input data-field="${k}" type="${type}" value="${esc(f[k] || '')}" ${type === 'tel' ? 'inputmode="tel" dir="ltr"' : ''}>`}
+      ${err[k] ? `<span class="err">${err[k]}</span>` : ''}</label>`;
+  return {bar: `<div class="app-bar"><button class="app-bar__back" data-back>${t.back}</button><span class="app-bar__title">${t.checkout}</span></div>`,
+    body: `<div class="scr">
+      <section class="card"><div class="card__head"><span class="hx-hex hx-hex--md"></span><h3>${t.delivery}</h3></div>
+        <div class="form">${field('name', t.fName, 'text')}${field('phone', t.fPhone, 'tel')}${field('city', t.fCity, 'text')}${field('address', t.fAddress, 'text', true)}${field('notes', t.fNotes, 'text', true)}</div></section>
+      <section class="card"><div class="card__head"><span class="hx-hex hx-hex--md"></span><h3>${t.payment}</h3></div><div class="card__body"><div class="pay ${err.pay ? 'bad' : ''}" role="radiogroup" aria-label="${t.payment}">
+          ${[['cod', t.payCod, t.payCodSub], ['vodafone', t.payVf, t.payTransferSub], ['instapay', t.payIp, t.payTransferSub]].map(([k, l, sub]) =>
+            `<label class="${f.pay === k ? 'on' : ''}"><input type="radio" name="pay-${state.uid}" data-pay="${k}" ${f.pay === k ? 'checked' : ''}><span>${l}<small>${sub}</small></span></label>`).join('')}
+          ${err.pay ? `<span class="err" style="color:var(--danger);font-size:12px;font-weight:600">${err.pay}</span>` : ''}</div>
+          ${['vodafone', 'instapay'].includes(f.pay) ? `<div class="pay-note">${t.transferNote(f.pay === 'vodafone' ? t.payVf : t.payIp, egp(orderTotal()))}</div>${gap(t.gapPayNo)}` : ''}</div></section>
+      <section class="card"><div class="card__head"><span class="hx-hex hx-hex--md"></span><h3>${t.summary}</h3></div>
+        ${cartLines().map(l => `<div class="hx-panel__row"><div><span class="hx-panel__name">${esc(l.p.name)}</span><span class="hx-panel__role">${l.qty} × ${egp(l.size.price)}</span></div><span class="hx-panel__amount">${egp(l.total)}</span></div>`).join('')}
+        ${sumBlock(t)}</section>
+    </div>
+    <div class="buy-bar"><div class="buy-bar__price"><small>${t.total}</small>${egp(orderTotal())}</div><button class="hx-btn hx-btn--accent" data-confirm>${t.confirm}</button></div>`};
+}
+
+function doneScreen(state) {
+  const t = T();
+  return {bar: `<div class="app-bar"><span class="app-bar__title">${t.cart}</span></div>`,
+    body: `<div class="scr"><div class="done"><span class="done__hex">✓</span><h1>${t.orderReceived}</h1><p>${t.orderText(esc(state.phone))}</p></div>
+      ${['vodafone', 'instapay'].includes(state.pay) ? `<div class="pay-note">${t.transferNote(state.pay === 'vodafone' ? t.payVf : t.payIp, egp(state.total))}</div>` : ''}
+      <div class="card"><div class="sum"><div class="total"><span>${t.total}</span><span>${egp(state.total)}</span></div></div></div>
+      ${gap(t.gapOrderNo)}
+      <button class="hx-btn hx-btn--secondary hx-btn--block" data-tab="home">${t.backHome}</button></div>`};
+}
+/* Turns Arabic-Indic digits into 0-9 so "٠١٠..." is accepted. */
+const toLatinDigits = v => String(v || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s-]/g, '');
+function validate(f, t) {
+  const e = {};
+  ['name', 'phone', 'city', 'address'].forEach(k => { if (!String(f[k] || '').trim()) e[k] = t.required; });
+  if (!e.phone && !/^01[0125]\d{8}$/.test(toLatinDigits(f.phone))) e.phone = t.badPhone;
+  if (!f.pay) e.pay = t.choosePay;
+  return e;
+}
+
+/* Preview of the WhatsApp alert. Always in Arabic, for the company. In the real app the SERVER builds and sends it. */
+function showWhatsApp(f) {
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  const fmt = n => `${n.toLocaleString('en-US')} ج.م`;
+  const lines = Object.entries(CART).map(([key, qty]) => {
+    const [id, si] = key.split(':'), p = byId(id), a = AR[id] || {}, size = p.sizes[+si];
+    const label = p.sizes.length > 1 ? ' ' + (SIZE_AR[size.label] || size.label) : '';
+    return `• ${qty} × ${a.name || p.ar}${label} = ${fmt(size.price * qty)}`;
+  });
+  document.getElementById('wa-msg').textContent = [
+    'طلب جديد من الأبليكيشن', `رقم الطلب: (يحدده النظام)`,
+    `التاريخ: ${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`, '',
+    `العميل: ${f.name}`, `الموبايل: ${toLatinDigits(f.phone)}`, `المحافظة/المدينة: ${f.city}`, `العنوان: ${f.address}`, f.notes ? `ملاحظات: ${f.notes}` : null, '',
+    'المنتجات:', ...lines, '',
+    `إجمالي المنتجات: ${fmt(cartTotal())}`, `الشحن: ${fmt(SHIPPING)}`, `الإجمالي: ${fmt(orderTotal())}`, `طريقة الدفع: ${{cod:'الدفع عند الاستلام', vodafone:'فودافون كاش', instapay:'إنستا باي'}[f.pay]}`
+  ].filter(x => x !== null).join('\n');
+}
+
+/* ===== Mini app runtime: each phone has its own state and history; language and cart are shared ===== */
+const renderers = [];
+const renderAll = () => renderers.forEach(r => r(true));
+function setLang(l) {
+  LANG = l;
+  document.querySelectorAll('[data-page-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pageLang === l));
+  renderers.forEach(r => r(true));
+}
+function mount(phone) {
+  const start = phone.dataset.start.split(':');
+  const initial = start[0] === 'detail' ? {screen:'detail', id:start[1]} : {screen:start[0], fam:start[1]};
+  let stack = start[0] === 'detail' ? [{screen:'products'}, initial] : start[0] === 'checkout' ? [{screen:'cart'}, initial] : [initial];
+  phone.innerHTML = `<div class="phone__status"><span>9:41</span><span>●●● 100%</span></div><div class="phone__screen"></div><nav class="tab-bar"></nav>`;
+  const screen = phone.querySelector('.phone__screen'), tabs = phone.querySelector('.tab-bar');
+  const cur = () => stack[stack.length - 1];
+
+  function render(keepScroll) {
+    const s = cur(), t = T();
+    phone.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    phone.lang = LANG;
+    const v = s.screen === 'home' ? homeScreen() : s.screen === 'products' ? productsScreen(s) : s.screen === 'detail' ? detailScreen(s) : s.screen === 'cart' ? cartScreen() : s.screen === 'checkout' ? checkoutScreen(s) : s.screen === 'done' ? doneScreen(s) : contactScreen();
+    const top = screen.scrollTop;
+    screen.className = 'phone__screen' + (v.theme ? ' theme-' + v.theme : '');
+    phone.classList.toggle('is-dark', v.theme === 'jaguar');
+    screen.innerHTML = v.bar + v.body;
+    if (keepScroll) screen.scrollTop = top; else screen.scrollTop = 0;
+    const tab = s.screen === 'detail' ? 'products' : ['checkout', 'done'].includes(s.screen) ? 'cart' : s.screen;
+    tabs.innerHTML = ['home','products','cart','contact'].map(id =>
+      `<button data-tab="${id}" ${id === tab ? 'aria-current="page"' : ''}>${t[id]}${id === 'cart' && cartQty() ? `<span class="tab-count">${cartQty()}</span>` : ''}</button>`).join('');
+  }
+  renderers.push(render);
+  function go(target) {
+    const [scr, arg] = target.split(':');
+    if (scr === 'detail') stack.push({screen:'detail', id:arg, size:0});
+    else if (scr === 'checkout') stack.push({screen:'checkout', form:{}, uid:Math.random().toString(36).slice(2)});
+    else stack = [{screen:scr, fam:arg}];
+    render();
+  }
+  phone.addEventListener('click', e => {
+    const t = e.target.closest('[data-go],[data-tab],[data-back],[data-fam],[data-size],[data-jump],[data-clear],[data-lang],[data-add],[data-inc],[data-dec],[data-remove],[data-confirm]');
+    if (!t) return;
+    if (t.dataset.lang) setLang(t.dataset.lang);
+    else if (t.dataset.add) { CART[t.dataset.add] = (CART[t.dataset.add] || 0) + 1; renderAll(); }
+    else if (t.dataset.inc) { CART[t.dataset.inc]++; renderAll(); }
+    else if (t.dataset.dec) { if (CART[t.dataset.dec] > 1) CART[t.dataset.dec]--; renderAll(); }
+    else if (t.dataset.remove) { delete CART[t.dataset.remove]; renderAll(); }
+    else if (t.hasAttribute('data-confirm')) {
+      const s = cur(); s.errors = validate(s.form, T());
+      if (Object.keys(s.errors).length) { render(true); screen.querySelector('.bad input, .bad textarea')?.focus(); return; }
+      const order = {screen:'done', phone: toLatinDigits(s.form.phone), total: orderTotal(), pay: s.form.pay};
+      showWhatsApp(s.form);
+      Object.keys(CART).forEach(k => delete CART[k]);
+      stack = [order]; renderAll();
+    }
+    else if (t.dataset.go) go(t.dataset.go);
+    else if (t.dataset.tab) { stack = [{screen:t.dataset.tab}]; render(); }
+    else if (t.hasAttribute('data-back')) { if (stack.length > 1) stack.pop(); render(); }
+    else if (t.dataset.fam) { cur().fam = t.dataset.fam; render(true); }
+    else if (t.dataset.size) { cur().size = +t.dataset.size; render(true); }
+    else if (t.hasAttribute('data-clear')) { cur().q = ''; render(true); }
+    else if (t.dataset.jump) {
+      const sec = screen.querySelector('#sec-' + t.dataset.jump);
+      screen.scrollTo({top: sec.offsetTop - 56 - 58, behavior:'smooth'});
+    }
+  });
+  phone.addEventListener('input', e => {
+    if (e.target.dataset.pay) { const s = cur(); s.form.pay = e.target.dataset.pay; if (s.errors) delete s.errors.pay; render(true); return; }
+    if (e.target.dataset.field) { cur().form[e.target.dataset.field] = e.target.value; return; }
+    if (!e.target.matches('[data-search]')) return;
+    cur().q = e.target.value; render(true);
+    const inp = screen.querySelector('[data-search]'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+  });
+  render();
+}
+document.querySelectorAll('.phone').forEach(mount);
+document.querySelectorAll('[data-page-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.pageLang)));
+
+/* ===== Data checklist (English, for the team) ===== */
+const yes = '<span class="ok">✓</span>', no = t => `<span class="miss">Missing${t ? ' — ' + t : ''}</span>`;
+document.getElementById('checklist').innerHTML =
+  '<thead><tr><th>Product</th><th>Price</th><th>Photo</th><th>Pack size</th><th>Composition</th><th>Amounts</th><th>Uses</th><th>Dosage</th><th>Warnings</th></tr></thead><tbody>' +
+  PRODUCTS.map(p => `<tr><td><b>${esc(p.name)}</b></td>
+    <td>${p.soon ? no('coming soon') : p.sizes.map(s => egpEn(s.price)).join(' / ') + (p.gaps ? ' ' + no('confirm unit') : '')}</td>
+    <td>${!p.img ? no() : p.img.startsWith(LOCAL) ? yes + ' in repo' : yes + ' website'}</td>
+    <td>${p.pack ? yes : no()}</td><td>${yes}</td>
+    <td>${p.comp.some(c => c.a) ? yes : no()}</td><td>${yes}</td>
+    <td>${p.dose ? yes : no()}</td><td>${p.warn ? yes : no()}</td></tr>`).join('') + '</tbody>';
+
+document.getElementById('toggle-gaps').addEventListener('change', e => document.body.classList.toggle('show-gaps', e.target.checked));
+</script>
+</body>
+</html>

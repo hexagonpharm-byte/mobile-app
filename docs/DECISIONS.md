@@ -28,3 +28,41 @@ Status for each: ANSWERED, ASK COMPANY, or N/A.
 - 2026-12-15: The code lives on GitHub at `hexagonpharm-byte/mobile-app`. The user chose to keep the repo **public**. This is input for #14.
 - 2026-12-15: The user decided the stack stays exactly as planned: SQL Server + ASP.NET Core. #9 still needs local vs company dev server. The Supabase project "hexagonpharm app" (ref `nouztavlcccjrtxgfnco`) exists, but it is not used by this app.
 - 2026-12-15: The design is the Hexagon Pharm Design System in `hexagon-design-system/`. This is input for #13 and, for English and Arabic RTL, #12.
+- 2026-12-16: The user confirmed product data. It overrides the website and goes into the database seed in Phase 4. Prices are per box, in EGP:
+
+  | Product | Price | Pack | Dose |
+  |---|---|---|---|
+  | Nano Gutis | 140 | 20 chewable tablets | (website) 1–4 tablets daily |
+  | Nanobee Nasal Spray | 100 | 30 ml | (website) once or twice daily |
+  | Nano Chest syrup | 65 | 100 ml | 5 ml three times a day |
+  | Nanolase syrup | 70 | 100 ml | (website) 5 ml once daily |
+  | Nano Bacillus Drops | 85 | 10 ml | 5 drops once a day |
+  | Nano Bacillus Plus | 130 | 20 tablets | 1 tablet twice a day |
+  | NanoBee Free ointment | (website) 250 | 20 g | (website) |
+  | Nanobee Enteric Coated Tablets | (website) 320 | 20 tablets | (website) 1 tablet daily |
+  | Hexa Black Jaguar | 300 per box | 10 sachets × 15 g | (website) 1 sachet every morning |
+
+  Ingredient amounts are known only for Nano Bee Iron and Nanolase. Every other product needs the pack leaflet for amounts.
+- 2026-12-16: **The app takes orders.** The user wants customers to order from the app exactly like on the website:
+  - add products to a cart;
+  - see the order total;
+  - confirm the order.
+
+  The order then reaches the company, which confirms it with the customer and ships it. This answers acceptance Q1 and adds ordering to the scope.
+
+  Still open:
+  - Where orders arrive: the existing website shop, or a new ASP.NET order system with an admin page.
+  - Payment methods.
+  - Whether customers need an account.
+  - Order statuses.
+- 2026-12-16: **Shipping is a flat 80 EGP to every governorate.** Order total = products total + 80.
+- 2026-12-16: **Payment methods:**
+  - cash on delivery;
+  - Vodafone Cash to the company WhatsApp number;
+  - InstaPay to the same number.
+
+  Transfers are checked by staff before shipping, so there is no in-app card payment. Still open: whether the customer must send a transfer reference or screenshot, and how long an unpaid transfer order stays open.
+- 2026-12-16: **WhatsApp alert for every order.** As soon as an order is confirmed in the app, the company gets a WhatsApp message with the full order. The user gave the WhatsApp number as "010 641 3537". That is 10 digits, and an Egyptian mobile number has 11. The website's number is 01064103537, so this needs confirming before use. The sending method is still open:
+  - WhatsApp Business Platform (Meta Cloud API) from the server, automatic;
+  - a WhatsApp gateway service;
+  - or opening WhatsApp on the customer's phone with the message filled in, which is not automatic.

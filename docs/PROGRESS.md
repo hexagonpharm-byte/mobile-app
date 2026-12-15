@@ -6,7 +6,7 @@ Claude updates this file at every GATE. Status: NOT STARTED / IN PROGRESS / WAIT
 
 | Phase | Name | Status | Notes |
 |---|---|---|---|
-| 0 | Kickoff: decisions | NOT STARTED | |
+| 0 | Kickoff: decisions | IN PROGRESS | Interview started 2026-12-15 |
 | 1 | Set up the Windows PC | NOT STARTED | |
 | 2 | API documentation → SPEC | NOT STARTED | |
 | 3 | Backend skeleton | NOT STARTED | |
@@ -27,3 +27,4 @@ Claude updates this file at every GATE. Status: NOT STARTED / IN PROGRESS / WAIT
 
 ## Session log
 <!-- One line per session: date — phase — what was done — what is next. -->
+- 2026-12-15 — pre-phase — design system exported, kit unpacked, repo pushed, screen design (EN + AR) and docs/ACCEPTANCE_CRITERIA.md written — next: Phase 0 interview, question 1.

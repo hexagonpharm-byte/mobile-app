@@ -81,7 +81,7 @@
 .hx-product-card:hover{box-shadow:var(--shadow-3);transform:translateY(-2px);text-decoration:none;color:inherit}
 .hx-product-card__media{aspect-ratio:1/1;background:var(--surface-warm);display:grid;place-items:center;position:relative}
 .hx-product-card__media img{width:78%;height:78%;object-fit:contain}
-.hx-product-card__media .hx-badge{position:absolute;top:12px;left:12px}
+.hx-product-card__media .hx-badge{position:absolute;top:12px;inset-inline-start:12px}
 .hx-product-card__body{padding:16px 18px 18px;display:grid;gap:6px;flex:1}
 .hx-product-card__family{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-accent)}
 .hx-product-card__name{font-size:17px;font-weight:700;line-height:1.3}
@@ -162,7 +162,7 @@
 
 /* ---------- CTA banner ---------- */
 .hx-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:40px 44px;border-radius:var(--radius-lg);position:relative;overflow:hidden;background:var(--surface-inverse)}
-.hx-cta::before{content:"";position:absolute;right:-40px;top:-30px;width:220px;height:190px;clip-path:var(--hex-clip);background:var(--surface-inverse-2);opacity:.6}
+.hx-cta::before{content:"";position:absolute;inset-inline-end:-40px;top:-30px;width:220px;height:190px;clip-path:var(--hex-clip);background:var(--surface-inverse-2);opacity:.6}
 .hx-cta>*{position:relative}
 .hx-cta h3{font-weight:800;font-size:28px;color:var(--neutral-25)}
 .hx-cta p{font-size:15px;color:var(--neutral-200)}

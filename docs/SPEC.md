@@ -28,3 +28,4 @@ Relationships:
 ## 6. Open questions
 | # | Question | Blocks phase | Asked company on | Answer |
 |---|---|---|---|---|
+| Q1–Q7 | See `docs/ACCEPTANCE_CRITERIA.md` section 14 (catalog vs ordering, login, missing-data display, reference phone and minSdk, correct prices, Arabic text approver, distribution) | 2, 9, 12 | | |
