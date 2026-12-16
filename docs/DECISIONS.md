@@ -67,3 +67,5 @@ Status for each: ANSWERED, ASK COMPANY, or N/A.
   - WhatsApp Business Platform (Meta Cloud API) from the server, automatic;
   - a WhatsApp gateway service;
   - or opening WhatsApp on the customer's phone with the message filled in, which is not automatic.
+- 2026-12-16: **Android builds run in the cloud with GitHub Actions** (user chose option 1). The user downloads the APK and installs it on a phone; no Flutter or Android Studio setup on the Windows PC for now.
+- 2026-12-16: **Customers order as guests** (user chose option 1). No sign-up in the first version; accounts may be added later. Answers acceptance Q10.

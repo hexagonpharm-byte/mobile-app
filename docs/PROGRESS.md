@@ -28,3 +28,4 @@ Claude updates this file at every GATE. Status: NOT STARTED / IN PROGRESS / WAIT
 ## Session log
 <!-- One line per session: date — phase — what was done — what is next. -->
 - 2026-12-15 — pre-phase — design system exported, kit unpacked, repo pushed, screen design (EN + AR) and docs/ACCEPTANCE_CRITERIA.md written — next: Phase 0 interview, question 1.
+- 2026-12-16 — user approved building an early app skeleton before Phase 0 is finished (branch app-skeleton, built by GitHub Actions) — next: user installs the APK and checks tabs and language.
