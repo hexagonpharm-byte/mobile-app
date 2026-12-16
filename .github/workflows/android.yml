@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # needed only to publish the test release
 
 jobs:
   build:
@@ -41,3 +41,11 @@ jobs:
         with:
           name: hexagonpharm-app-apk
           path: mobile/hexagonpharm_app/build/app/outputs/flutter-apk/app-debug.apk
+      # Public download link. Runs only when the commit message contains [release].
+      - name: Publish test release
+        if: contains(github.event.head_commit.message, '[release]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-debug.apk hexagonpharm-app.apk
+          gh release create "test-${{ github.run_number }}" hexagonpharm-app.apk --target "${{ github.sha }}" --prerelease --title "Test build ${{ github.run_number }}" --notes "Early test build of the Hexagon Pharm Android app. Screens are empty placeholders and no orders are sent."
