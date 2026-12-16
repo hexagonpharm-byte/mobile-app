@@ -4,9 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<void> pumpApp(WidgetTester tester) async {
+import 'fake_catalog.dart';
+
+Future<void> pumpApp(WidgetTester tester, {bool offline = false}) async {
   final controller = await LocaleController.load();
-  await tester.pumpWidget(HexagonApp(localeController: controller));
+  await tester.pumpWidget(HexagonApp(
+    localeController: controller,
+    repository: fakeRepository(offline: offline),
+  ));
   await tester.pumpAndSettle();
 }
 
@@ -27,9 +32,33 @@ void main() {
         matching: find.byIcon(tab.key),
       ));
       await tester.pumpAndSettle();
-      // Once in the tab bar and once as the screen title.
-      expect(find.text(tab.value), findsNWidgets(2));
+      final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+      expect(
+        (bar.destinations[bar.selectedIndex] as NavigationDestination).label,
+        tab.value,
+      );
     }
+  });
+
+  testWidgets('a product opens with its sizes and leaflet note', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.byIcon(Icons.grid_view_outlined));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Test Spray'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('EGP 20'), findsOneWidget);
+    await tester.tap(find.text('100 ml'));
+    await tester.pumpAndSettle();
+    expect(find.text('EGP 30'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Dosage'), 200);
+    expect(find.text('See the leaflet inside the pack.'), findsWidgets);
+  });
+
+  testWidgets('offline shows a friendly message with retry', (tester) async {
+    await pumpApp(tester, offline: true);
+    expect(find.text('No internet connection.'), findsOneWidget);
+    expect(find.text('Try again'), findsOneWidget);
   });
 
   testWidgets('language switches to Arabic, right to left, and is remembered',
@@ -38,7 +67,7 @@ void main() {
     await tester.tap(find.text('عربي'));
     await tester.pumpAndSettle();
 
-    expect(find.text('الرئيسية'), findsNWidgets(2));
+    expect(find.text('الرئيسية'), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.byType(NavigationBar))),
       TextDirection.rtl,
@@ -46,6 +75,6 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
     await pumpApp(tester);
-    expect(find.text('الرئيسية'), findsNWidgets(2));
+    expect(find.text('الرئيسية'), findsOneWidget);
   });
 }

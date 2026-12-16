@@ -5,5 +5,56 @@
   "tabCart": "Cart",
   "tabContact": "Contact",
   "switchLanguage": "عربي",
-  "comingInNextVersion": "This screen arrives in the next version."
+  "comingInNextVersion": "This screen arrives in the next version.",
+  "heroTitle": "Better absorption = better results",
+  "heroText": "Bee-derived ingredients, made nano-sized so your body gets more of the benefit.",
+  "search": "Search by name or use",
+  "featured": "Featured",
+  "families": "Product families",
+  "all": "All",
+  "comingSoon": "Coming soon",
+  "clearSearch": "Clear search",
+  "retry": "Try again",
+  "noInternet": "No internet connection.",
+  "loadFailed": "We could not load the products.",
+  "noProducts": "No products yet.",
+  "composition": "Composition",
+  "uses": "Uses",
+  "dosage": "Dosage",
+  "beforeUse": "Before you use it",
+  "seeLeaflet": "See the leaflet inside the pack.",
+  "supplementNote": "Food supplements do not replace medicine your doctor prescribed.",
+  "price": "Price",
+  "fromPrice": "From {price}",
+  "priceEgp": "EGP {amount}",
+  "productCount": "{count, plural, =1{1 product} other{{count} products}}",
+  "noMatch": "No products match “{query}”.",
+  "@fromPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@priceEgp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@productCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@noMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  }
 }

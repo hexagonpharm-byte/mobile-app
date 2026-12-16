@@ -32,20 +32,26 @@ jobs:
       - name: Set app name and icon
         run: |
           sed -i 's/android:label="[^"]*"/android:label="Hexagon Pharm"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
           cp -r android_res/. android/app/src/main/res/
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      - run: flutter build apk --debug
+      # Test build: release mode (small and fast), signed with a temporary debug key.
+      # The key below is Supabase's public key, meant to ship inside apps.
+      - run: >
+          flutter build apk --release --target-platform android-arm,android-arm64
+          --dart-define=API_BASE_URL=https://nouztavlcccjrtxgfnco.supabase.co
+          --dart-define=API_PUBLIC_KEY=sb_publishable_w_UaorfHA7IKnHCLJ8EY8A_hFeFCdRV
       - uses: actions/upload-artifact@v4
         with:
           name: hexagonpharm-app-apk
-          path: mobile/hexagonpharm_app/build/app/outputs/flutter-apk/app-debug.apk
+          path: mobile/hexagonpharm_app/build/app/outputs/flutter-apk/app-release.apk
       # Public download link. Runs only when the commit message contains [release].
       - name: Publish test release
         if: contains(github.event.head_commit.message, '[release]')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/app/outputs/flutter-apk/app-debug.apk hexagonpharm-app.apk
-          gh release create "test-${{ github.run_number }}" hexagonpharm-app.apk --target "${{ github.sha }}" --prerelease --title "Test build ${{ github.run_number }}" --notes "Early test build of the Hexagon Pharm Android app. Screens are empty placeholders and no orders are sent."
+          cp build/app/outputs/flutter-apk/app-release.apk hexagonpharm-app.apk
+          gh release create "test-${{ github.run_number }}" hexagonpharm-app.apk --target "${{ github.sha }}" --prerelease --title "Test build ${{ github.run_number }}" --notes "Early test build of the Hexagon Pharm Android app. Products are read from the database. Cart and contact are not built yet and no orders are sent."
